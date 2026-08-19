@@ -54,6 +54,24 @@ app.use("/api/events", eventsRoutes);
 // Serve uploaded event/achievement images
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
+function serveProductionFrontend() {
+  if (process.env.NODE_ENV !== "production") {
+    return;
+  }
+
+  const frontendPath = path.join(__dirname, "../dist");
+
+  app.use(express.static(frontendPath));
+
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api")) {
+      return res.sendFile(path.join(frontendPath, "index.html"));
+    }
+
+    return next();
+  });
+}
+
 // Server port configuration
 const PORT = process.env.PORT || 5000;
 
@@ -151,6 +169,8 @@ mongoose.connect(MONGODB_URI, mongooseOptions)
 
     await migrateTeacherJoiningDateField();
     await migrateMarksIndex();
+
+    serveProductionFrontend();
 
     // Start server only after MongoDB connection is established
     const server = app.listen(PORT, () => {
