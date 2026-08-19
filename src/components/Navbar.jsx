@@ -12,7 +12,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        {/* Logo and School Name */}
+        {/* Logo and portal name */}
         <Link to="/" className="navbar-brand">
           <div className="navbar-logo">
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -33,7 +33,7 @@ export default function Navbar() {
               />
             </svg>
           </div>
-          <span className="school-name">Banu School</span>
+          <span className="school-name">BANU School Portal</span>
         </Link>
 
         {/* Mobile Menu Toggle */}

@@ -110,7 +110,7 @@ export default function HomePage() {
       {/* Why Choose Us Section */}
       <Section
         id="why-us"
-        title="Why Choose EduVision Academy?"
+        title="Why Choose BANU School Portal?"
         subtitle="Excellence in every aspect of education"
         bgColor="white"
         layout="grid"

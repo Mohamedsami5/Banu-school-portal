@@ -109,7 +109,7 @@ export default function PublicLoginPage() {
                 />
               </svg>
             </div>
-            <h1 className="login-title">School Portal</h1>
+            <h1 className="login-title">BANU School Portal</h1>
             <p className="login-subtitle">Login to your account</p>
           </div>
 

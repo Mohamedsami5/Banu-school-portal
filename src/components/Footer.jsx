@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="footer-section">
             <h3 className="footer-title">About Us</h3>
             <p className="footer-text">
-              EduVision Academy is committed to providing world-class education with modern teaching methods and a vibrant learning community.
+              BANU School Portal is committed to providing world-class education with modern teaching methods and a vibrant learning community.
             </p>
             <div className="social-links">
               <a href="#" className="social-link" aria-label="Facebook">
@@ -95,7 +95,7 @@ export default function Footer() {
         {/* Footer Bottom */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            &copy; {currentYear} EduVision Academy. All rights reserved.
+            &copy; {currentYear} BANU School Portal. All rights reserved.
           </p>
           <div className="footer-bottom-links">
             <a href="#privacy">Privacy Policy</a>

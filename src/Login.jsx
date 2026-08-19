@@ -51,7 +51,7 @@ function Login({ onLogin }) {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h2 style={styles.title}>School Portal</h2>
+        <h2 style={styles.title}>BANU School Portal</h2>
         <p style={styles.subtitle}>Sign in to continue</p>
 
         <form onSubmit={handleSubmit} style={styles.form}>
