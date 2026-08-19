@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -55,19 +58,24 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 const PORT = process.env.PORT || 5000;
 
 // MongoDB connection configuration
-const MONGODB_URI = "mongodb://127.0.0.1:27017/BANUSchool";
+const MONGODB_URI = process.env.MONGODB_URI;
+
 const mongooseOptions = {
-  serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 10s
-  socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
+  serverSelectionTimeoutMS: 5000,
+  socketTimeoutMS: 45000,
 };
+
+if (!MONGODB_URI) {
+  console.error("MONGODB_URI is missing. Add it to backend/.env before starting the server.");
+  process.exit(1);
+}
 
 // One-time migration: rename legacy teacher.appointmentDate -> teacher.dateOfJoining
 async function migrateTeacherJoiningDateField() {
   try {
-    const legacyTeachers = await Teacher.collection
-      .find({ appointmentDate: { $exists: true } })
-      .project({ _id: 1, appointmentDate: 1, dateOfJoining: 1 })
-      .toArray();
+    const legacyTeachers = await Teacher.find({ appointmentDate: { $exists: true } })
+      .select("_id appointmentDate dateOfJoining")
+      .lean();
 
     if (!Array.isArray(legacyTeachers) || legacyTeachers.length === 0) {
       return;
@@ -84,7 +92,7 @@ async function migrateTeacherJoiningDateField() {
         movedCount += 1;
       }
 
-      await Teacher.collection.updateOne({ _id: t._id }, update);
+      await Teacher.updateOne({ _id: t._id }, update);
       cleanedCount += 1;
     }
 
@@ -161,8 +169,7 @@ mongoose.connect(MONGODB_URI, mongooseOptions)
   })
   .catch((err) => {
     console.error("MongoDB connection error:", err.message);
-    console.error("Please ensure MongoDB is running on 127.0.0.1:27017");
-    console.error("Error details:", err);
+    console.error("Please verify your MongoDB Atlas username/password, Network Access IP whitelist, and cluster status.");
     process.exit(1); // Exit if MongoDB connection fails
   });
 
