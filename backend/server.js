@@ -1,6 +1,4 @@
 import dotenv from "dotenv";
-dotenv.config();
-
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -27,17 +25,29 @@ import {
 } from "./controllers/authController.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config();
+dotenv.config({ path: path.join(__dirname, ".env") });
+
 const app = express();
 
-// Allow CORS for development (adjust for production)
-// In development, allow all origins for easier debugging
 if (process.env.NODE_ENV === "production") {
+  const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.CLIENT_URL,
+    "https://banu-school-portal.onrender.com",
+  ].filter(Boolean);
+
   app.use(cors({
-    origin: "http://localhost:5173",
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true
   }));
 } else {
-  // Development: allow all origins
   app.use(cors({
     origin: true,
     credentials: true
@@ -64,7 +74,13 @@ function serveProductionFrontend() {
   app.use(express.static(frontendPath));
 
   app.use((req, res, next) => {
-    if (req.method === "GET" && !req.path.startsWith("/api")) {
+    const isFrontendRoute =
+      req.method === "GET" &&
+      !req.path.startsWith("/api") &&
+      !req.path.startsWith("/uploads") &&
+      req.path !== "/health";
+
+    if (isFrontendRoute) {
       return res.sendFile(path.join(frontendPath, "index.html"));
     }
 
@@ -206,7 +222,11 @@ mongoose.connection.on("reconnected", () => {
   console.log("MongoDB reconnected successfully");
 });
 
-app.get("/", (req, res) => {
+app.get("/", (req, res, next) => {
+  if (process.env.NODE_ENV === "production") {
+    return next();
+  }
+
   res.send("Backend is running");
 });
 
