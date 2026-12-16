@@ -31,10 +31,12 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 const app = express();
 
 if (process.env.NODE_ENV === "production") {
-  const allowedOrigins = [
+    const allowedOrigins = [
     process.env.FRONTEND_URL,
     process.env.CLIENT_URL,
     "https://banu-school-portal.onrender.com",
+    "https://www.banu-school-portal.com",
+    "https://banu-school-portal.com",
   ].filter(Boolean);
 
   app.use(cors({
