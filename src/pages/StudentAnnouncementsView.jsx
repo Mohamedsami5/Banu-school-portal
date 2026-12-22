@@ -66,7 +66,7 @@ export default function StudentAnnouncementsView() {
 
   return (
     <div>
-      <h2 style={styles.title}>Announcements</h2>
+      <h2 className="page-title" style={styles.title}>Announcements</h2>
       <p style={styles.subtitle}>Latest school announcements (read-only)</p>
       {error && <div style={styles.error}>{error}</div>}
       <div style={styles.announcementsList}>
@@ -80,7 +80,7 @@ export default function StudentAnnouncementsView() {
           </div>
         ) : (
           announcements.map((announcement) => (
-            <div key={announcement.id} className="announcement-card" style={styles.announcementCard}>
+            <div key={announcement.id} className="announcement-card section-card" style={styles.announcementCard}>
               <div style={styles.announcementHeader}>
                 <div style={styles.announcementTitleRow}>
                   <h3 style={styles.announcementTitle}>{announcement.title}</h3>
@@ -167,7 +167,8 @@ const styles = {
     fontWeight: 600,
     color: "#213547",
     margin: 0,
-    flex: 1,
+    overflowWrap: "anywhere",
+    flex: "1 1 200px",
   },
   priorityBadge: {
     padding: "4px 12px",
@@ -179,7 +180,8 @@ const styles = {
   },
   announcementMeta: {
     display: "flex",
-    gap: 16,
+    flexWrap: "wrap",
+    gap: 12,
     fontSize: 13,
     color: "#90a4ae",
   },
@@ -194,6 +196,7 @@ const styles = {
     color: "#425266",
     lineHeight: 1.6,
     margin: 0,
+    overflowWrap: "anywhere",
   },
 };
 

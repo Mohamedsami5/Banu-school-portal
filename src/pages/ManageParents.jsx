@@ -265,8 +265,8 @@ export default function ManageParents() {
 
   return (
     <div>
-      <div style={styles.header}>
-        <h2 style={styles.title}>Manage Parents</h2>
+      <div className="page-header-row">
+        <h2 className="page-title" style={styles.title}>Manage Parents</h2>
         <button
           onClick={() => {
             handleCancel();
@@ -285,7 +285,7 @@ export default function ManageParents() {
       )}
 
       {showForm && (
-        <div style={styles.formCard}>
+        <div className="section-card" style={styles.formCard}>
           <h3 style={styles.formTitle}>
             {selectedParent ? "Edit Parent" : "Add New Parent"}
           </h3>
@@ -336,7 +336,7 @@ export default function ManageParents() {
                 </option>
               ))}
             </select>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div className="form-grid-2">
               <input
                 type="text"
                 placeholder="Class"
@@ -352,7 +352,7 @@ export default function ManageParents() {
                 style={{ ...styles.input, backgroundColor: "#f8fafc" }}
               />
             </div>
-            <div style={styles.buttonGroup}>
+            <div className="button-group-responsive" style={styles.buttonGroup}>
               <button
                 type="button"
                 onClick={handleCancel}
@@ -371,7 +371,7 @@ export default function ManageParents() {
         </div>
       )}
 
-      <div style={styles.tableCard}>
+      <div className="section-card responsive-table-wrap" style={styles.tableCard}>
         {loading ? (
           <div style={styles.emptyState}>
             Loading parents...
@@ -392,8 +392,8 @@ export default function ManageParents() {
 
       {/* View Modal */}
       {showModal && selectedParent && (
-        <div style={styles.modalOverlay} onClick={() => setShowModal(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowModal(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Parent Details</h3>
               <button 
@@ -403,29 +403,29 @@ export default function ManageParents() {
                 ×
               </button>
             </div>
-            <div style={styles.modalContent}>
-              <div style={styles.detailRow}>
+            <div className="responsive-modal-body" style={styles.modalContent}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Parent Name:</strong>
                 <span>{selectedParent.parentName || selectedParent.name}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Email:</strong>
                 <span>{selectedParent.email}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Student Name:</strong>
                 <span>{selectedParent.studentName}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Class:</strong>
                 <span>{selectedParent.className}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Section:</strong>
                 <span>{selectedParent.section || "A"}</span>
               </div>
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button
                 style={styles.editButton}
                 onClick={() => {
@@ -448,8 +448,8 @@ export default function ManageParents() {
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && selectedParent && (
-        <div style={styles.modalOverlay} onClick={() => setShowDeleteConfirm(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowDeleteConfirm(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Confirm Delete</h3>
               <button 
@@ -459,11 +459,11 @@ export default function ManageParents() {
                 ×
               </button>
             </div>
-            <div style={styles.modalContent}>
+            <div className="responsive-modal-body" style={styles.modalContent}>
               <p>Are you sure you want to delete <strong>{selectedParent.parentName || selectedParent.name}</strong>?</p>
               <p style={styles.warningText}>This action cannot be undone.</p>
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button
                 style={styles.deleteButton}
                 onClick={handleDeleteConfirm}
@@ -541,6 +541,7 @@ const styles = {
     gap: 16,
   },
   input: {
+    width: "100%",
     padding: "12px 16px",
     fontSize: 14,
     border: "1px solid #e0e4e8",
@@ -598,7 +599,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    zIndex: 1000,
+    zIndex: 1300,
   },
   modal: {
     background: "white",

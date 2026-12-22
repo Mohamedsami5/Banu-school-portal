@@ -1,27 +1,44 @@
 import React from "react";
+import BanuLogo from "./BanuLogo";
 
 export default function Header({ title, onLogout, admin, onToggleSidebar }) {
   return (
-    <header style={styles.header}>
-      <div style={styles.left}>
-        <button 
-          className="hamburger-button"
-          style={styles.hamburger}
-          onClick={onToggleSidebar}
-          aria-label="Toggle sidebar"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-        <div style={styles.logo}>🏫</div>
-        <h1 style={styles.title}>{title}</h1>
+    <header className="portal-header">
+      <div className="portal-header-left">
+        {typeof onToggleSidebar === "function" && (
+          <button
+            type="button"
+            className="hamburger-button"
+            style={styles.hamburger}
+            onClick={onToggleSidebar}
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        )}
+        <div className="portal-header-logo" aria-hidden="true">
+          <BanuLogo size={34} tone="light" />
+        </div>
+        <div className="portal-header-title-wrap">
+          <span className="portal-header-kicker">BANU SCHOOL PORTAL</span>
+          <h1 className="portal-header-title">{title}</h1>
+        </div>
       </div>
-      <div style={styles.right}>
-        <div style={styles.adminInfo}>{admin ? admin.email : 'Admin'}</div>
-        <button className="logout-button" style={styles.logout} onClick={onLogout}>Logout</button>
+      <div className="portal-header-right">
+        {admin?.email && (
+          <div className="portal-header-email" title={admin.email}>
+            {admin.email}
+          </div>
+        )}
+        {typeof onLogout === "function" && (
+          <button type="button" className="logout-button portal-header-logout" onClick={onLogout}>
+            Logout
+          </button>
+        )}
       </div>
     </header>
   );

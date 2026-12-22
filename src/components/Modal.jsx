@@ -9,11 +9,11 @@ export default function Modal({
   searchPlaceholder = "Search by name or email",
 }) {
   return (
-    <div style={styles.backdrop} onMouseDown={onClose}>
-      <div style={styles.modal} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+    <div className="responsive-modal-overlay" style={styles.backdrop} onMouseDown={onClose}>
+      <div className="responsive-modal" style={styles.modal} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div style={styles.header}>
           <h3 style={styles.title}>{title}</h3>
-          <button onClick={onClose} aria-label="Close" style={styles.closeBtn}>✕</button>
+          <button type="button" onClick={onClose} aria-label="Close" style={styles.closeBtn}>✕</button>
         </div>
 
         <div style={styles.searchWrap}>
@@ -25,7 +25,7 @@ export default function Modal({
           />
         </div>
 
-        <div style={styles.content}>{children}</div>
+        <div className="responsive-modal-body responsive-table-wrap" style={styles.content}>{children}</div>
       </div>
     </div>
   );

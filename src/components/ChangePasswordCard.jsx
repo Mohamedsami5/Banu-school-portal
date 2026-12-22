@@ -75,7 +75,7 @@ export default function ChangePasswordCard({ user, title = "Change Password", su
   };
 
   return (
-    <section style={styles.wrapper}>
+    <section className="change-password-card section-card" style={styles.wrapper}>
       <div style={styles.header}>
         <h2 style={styles.title}>{title}</h2>
         <p style={styles.subtitle}>{subtitle}</p>

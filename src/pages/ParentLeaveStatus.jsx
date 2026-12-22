@@ -53,7 +53,7 @@ export default function ParentLeaveStatus({ child, allChildren = [] }) {
 
   return (
     <div>
-      <h2 style={styles.title}>Leave Status</h2>
+      <h2 className="page-title" style={styles.title}>Leave Status</h2>
       <p style={styles.subtitle}>Track your child's leave request statuses.</p>
       {error && <div style={styles.error}>{error}</div>}
       {loading ? (
@@ -61,7 +61,7 @@ export default function ParentLeaveStatus({ child, allChildren = [] }) {
       ) : leaves.length === 0 ? (
         <div style={styles.empty}>No leave requests found.</div>
       ) : (
-        <div style={styles.card}>
+        <div className="responsive-table-wrap" style={styles.card}>
           <table style={styles.table}>
             <thead>
               <tr>

@@ -143,19 +143,19 @@ export default function ParentDashboardOverview({ child, allChildren = [], paren
 
   return (
     <div>
-      <section style={styles.banner}>
-        <div style={styles.bannerTop}>
+      <section className="section-card" style={styles.banner}>
+        <div className="parent-banner-top" style={styles.bannerTop}>
           <div>
             <div style={styles.bannerKicker}>Parent Dashboard</div>
-            <h2 style={styles.bannerTitle}>Welcome back</h2>
+            <h2 className="page-title" style={styles.bannerTitle}>Welcome back</h2>
             <div style={styles.bannerSub}>
               Here’s a quick overview of <span style={styles.bannerStrong}>{child?.name || "your child"}</span>.
             </div>
           </div>
-          <div style={styles.bannerAccent} aria-hidden="true" />
+          <div className="parent-banner-accent" style={styles.bannerAccent} aria-hidden="true" />
         </div>
 
-        <div style={styles.summaryGrid}>
+        <div className="parent-grid-auto" style={{ marginTop: 16, position: "relative", zIndex: 1 }}>
           <InfoCard title="Student Name" value={child?.name || "-"} icon="student" />
           <InfoCard
             title="Class & Section"
@@ -170,8 +170,8 @@ export default function ParentDashboardOverview({ child, allChildren = [], paren
 
       {notificationsError && <div style={styles.error}>{notificationsError}</div>}
 
-      <div style={styles.block}>
-        <div style={styles.blockHeader}>
+      <div className="section-card" style={styles.block}>
+        <div className="card-header-wrap" style={styles.blockHeader}>
           <h3 style={styles.blockTitle}>Notifications</h3>
           <div style={styles.blockHint}>Latest updates</div>
         </div>
@@ -180,7 +180,7 @@ export default function ParentDashboardOverview({ child, allChildren = [], paren
         ) : notifications.length === 0 ? (
           <p style={styles.muted}>No notifications yet.</p>
         ) : (
-          <div style={styles.notifGrid}>
+          <div className="parent-notif-grid">
             {notifications.slice(0, 8).map((n) => (
               <div key={n._id} style={styles.notifCard}>
                 <div style={styles.notifIcon} aria-hidden="true">
@@ -201,15 +201,15 @@ export default function ParentDashboardOverview({ child, allChildren = [], paren
         )}
       </div>
 
-      <div style={styles.block}>
-        <div style={styles.blockHeader}>
+      <div className="section-card chart-card" style={styles.block}>
+        <div className="card-header-wrap" style={styles.blockHeader}>
           <h3 style={styles.blockTitle}>Recent Marks</h3>
           <div style={styles.blockHint}>Approved results</div>
         </div>
         {loading ? (
           <p style={styles.muted}>Loading...</p>
         ) : (
-          <div style={styles.tableCard}>
+          <div className="responsive-table-wrap responsive-table-wrap--compact" style={styles.tableCard}>
             <table style={styles.table}>
               <thead>
                 <tr>
@@ -232,8 +232,8 @@ export default function ParentDashboardOverview({ child, allChildren = [], paren
         <ParentPerformanceChart marks={allMarks} />
       </div>
 
-      <div style={styles.block}>
-        <div style={styles.blockHeader}>
+      <div className="section-card" style={styles.block}>
+        <div className="card-header-wrap" style={styles.blockHeader}>
           <h3 style={styles.blockTitle}>Pending Homework</h3>
           <div style={styles.blockHint}>Due soon</div>
         </div>
@@ -242,7 +242,7 @@ export default function ParentDashboardOverview({ child, allChildren = [], paren
         ) : pendingHomework.length === 0 ? (
           <p style={styles.muted}>No homework assigned currently.</p>
         ) : (
-          <div style={styles.hwGrid}>
+          <div className="parent-hw-grid">
             {pendingHomework.map((hw) => (
               <div key={hw._id} style={styles.hwCard}>
                 <div style={styles.hwTop}>
@@ -297,14 +297,15 @@ function InfoCard({ title, value, icon }) {
 
 const styles = {
   banner: {
-    background: "linear-gradient(135deg, rgba(102,126,234,0.96) 0%, rgba(118,75,162,0.96) 100%)",
+    background: "linear-gradient(135deg, #0e1628 0%, #1d2e50 62%, #4e3b2e 100%)",
     borderRadius: 18,
-    boxShadow: "0 14px 40px rgba(102, 126, 234, 0.25)",
-    padding: 18,
+    boxShadow: "0 18px 44px rgba(12, 20, 37, 0.24)",
+    padding: 22,
     marginBottom: 16,
     color: "white",
     position: "relative",
     overflow: "hidden",
+    border: "1px solid rgba(223, 164, 85, 0.25)",
   },
   bannerTop: {
     display: "flex",
@@ -403,7 +404,7 @@ const styles = {
   blockHint: { color: "#94a3b8", fontSize: 13, fontWeight: 600 },
   tableCard: {
     borderRadius: 14,
-    overflow: "hidden",
+    overflowX: "auto",
     border: "1px solid #eef2f7",
     background: "#ffffff",
   },
@@ -501,8 +502,8 @@ const styles = {
     border: "1px solid #eef2f7",
     boxShadow: "0 6px 18px rgba(17, 24, 39, 0.05)",
   },
-  hwTop: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 10 },
-  hwTitle: { color: "#0f172a", fontSize: 16, fontWeight: 800, lineHeight: 1.25 },
+  hwTop: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 10 },
+  hwTitle: { color: "#0f172a", fontSize: 16, fontWeight: 800, lineHeight: 1.25, overflowWrap: "anywhere" },
   hwChip: {
     padding: "4px 10px",
     borderRadius: 999,

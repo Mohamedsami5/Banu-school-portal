@@ -98,8 +98,8 @@ export default function LeaveRequests() {
   };
 
   return (
-    <div style={styles.card}>
-      <h2 style={styles.title}>Leave Requests</h2>
+    <div className="section-card" style={styles.card}>
+      <h2 className="page-title" style={styles.title}>Leave Requests</h2>
       <p style={styles.subtitle}>
         Review and approve or reject leave applications submitted by students.
       </p>
@@ -111,7 +111,7 @@ export default function LeaveRequests() {
       ) : leaves.length === 0 ? (
         <p style={styles.muted}>No leave requests found.</p>
       ) : (
-        <div style={styles.tableWrapper}>
+        <div className="responsive-table-wrap" style={styles.tableWrapper}>
           <table style={styles.table}>
             <thead>
               <tr>

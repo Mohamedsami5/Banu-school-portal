@@ -17,12 +17,12 @@ export default function ParentStudentProfile({ child, parent }) {
     <div style={styles.page}>
       <div style={styles.header}>
         <div>
-          <h2 style={styles.title}>Student Profile</h2>
+          <h2 className="page-title" style={styles.title}>Student Profile</h2>
           <p style={styles.subtitle}>Read-only details for your child.</p>
         </div>
       </div>
 
-      <section style={styles.card}>
+      <section className="section-card" style={styles.card}>
         <div style={styles.top}>
           <div style={styles.avatar} aria-hidden="true">
             {avatarText}
@@ -33,7 +33,7 @@ export default function ParentStudentProfile({ child, parent }) {
           </div>
         </div>
 
-        <div style={styles.grid}>
+        <div className="parent-grid-auto">
           <DetailField label="Roll No" value={child?.rollNo} />
           <DetailField label="Class" value={child?.className} />
           <DetailField label="Section" value={child?.section} />

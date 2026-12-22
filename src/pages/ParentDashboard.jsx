@@ -10,14 +10,26 @@ import ParentAnnouncements from "./ParentAnnouncements";
 import ParentLeaveStatus from "./ParentLeaveStatus";
 import ParentEventsView from "./ParentEventsView";
 import ChangePasswordCard from "../components/ChangePasswordCard";
+import useIsMobile from "../hooks/useIsMobile";
 
 export default function ParentDashboard() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [page, setPage] = useState("overview");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedChildId, setSelectedChildId] = useState("");
+
+  useEffect(() => {
+    if (!isMobileMenuOpen || !isMobile) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen, isMobile]);
 
   useEffect(() => {
     const stored = localStorage.getItem("user");
@@ -100,18 +112,25 @@ export default function ParentDashboard() {
   }
 
   return (
-    <div style={styles.appRoot}>
+    <div className="portal-shell" style={styles.appRoot}>
       <Header
         title="Parent Dashboard"
         onLogout={handleLogout}
         admin={user}
-        onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        onToggleSidebar={() => {
+          if (isMobile) setIsMobileMenuOpen((prev) => !prev);
+          else setIsSidebarCollapsed((prev) => !prev);
+        }}
       />
 
-      <div style={styles.container}>
+      <div className="portal-body" style={styles.container}>
         <ParentSidebar
           active={page}
           isCollapsed={isSidebarCollapsed}
+          isMobile={isMobile}
+          isOpen={isMobile && isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+          mobileTitle="Parent Menu"
           onNavigate={(id) => {
             if (id === "logout") {
               handleLogout();
@@ -121,14 +140,14 @@ export default function ParentDashboard() {
           }}
         />
 
-        <main style={styles.main}>
+        <main className="portal-main portal-main--parent">
           {(() => {
             const children = Array.isArray(user?.children)
               ? user.children
               : (user?.child ? [user.child] : []);
             if (children.length <= 1) return null;
             return (
-              <div style={styles.childPicker}>
+              <div className="parent-child-picker" style={styles.childPicker}>
                 <div style={styles.childPickerLabel}>Student</div>
                 <select
                   value={selectedChildId}

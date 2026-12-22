@@ -538,10 +538,10 @@ export default function TeacherProfile() {
 
   return (
     <div>
-      <h2 style={styles.pageTitle}>My Profile</h2>
+      <h2 className="page-title" style={styles.pageTitle}>My Profile</h2>
       
       {/* Personal Information (Read-Only) */}
-      <section style={styles.section}>
+      <section className="section-card" style={styles.section}>
         <h3 style={styles.sectionTitle}>Personal Information</h3>
         <div style={styles.readOnlyGrid}>
           <div style={styles.readOnlyItem}>
@@ -579,9 +579,9 @@ export default function TeacherProfile() {
       </section>
 
       {/* Teacher-Editable Additional Information */}
-      <section style={styles.section}>
+      <section className="section-card" style={styles.section}>
         <h3 style={styles.sectionTitle}>Additional Information</h3>
-        <form onSubmit={onSave} style={styles.profileLayout}>
+        <form onSubmit={onSave} className="teacher-profile-layout">
           {/* Form Content - Left side */}
           <div style={styles.contentContainer}>
             <div style={styles.formColumn}>
@@ -686,7 +686,7 @@ export default function TeacherProfile() {
           </div>
 
           {/* Profile Photo Upload - Right side */}
-          <div style={styles.photoContainer}>
+          <div className="teacher-profile-photo">
             <div style={styles.profilePhotoWrap}>
               {form.photo ? (
                 <img src={form.photo} alt="Teacher profile" style={styles.profilePhotoImage} />
@@ -837,12 +837,14 @@ const styles = {
     marginBottom: 6,
   },
   input: {
+    width: "100%",
     padding: "10px 12px",
     borderRadius: 8,
     border: "1px solid #e0e4e8",
     fontSize: 14,
   },
   textarea: {
+    width: "100%",
     padding: "10px 12px",
     borderRadius: 8,
     border: "1px solid #e0e4e8",
@@ -938,6 +940,7 @@ const styles = {
     backgroundColor: "#f9fafb",
     border: "1px solid #e5e7eb",
     fontWeight: 500,
+    overflowWrap: "anywhere",
   },
   readOnlyInput: {
     backgroundColor: "#f9fafb",

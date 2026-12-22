@@ -76,7 +76,7 @@ export default function ParentEventsView() {
 
   return (
     <div>
-      <h2 style={styles.title}>Events & Achievements</h2>
+      <h2 className="page-title" style={styles.title}>Events & Achievements</h2>
       <p style={styles.subtitle}>Latest school events and achievements (read-only).</p>
 
       {error && <div style={styles.error}>{error}</div>}
@@ -89,10 +89,10 @@ export default function ParentEventsView() {
         <div style={styles.list}>
           {cards.map((c) => (
             <article key={c.id} style={styles.card}>
-              <div style={styles.cardContent}>
+              <div className="event-card-content">
                 {c.imageUrl && (
-                  <div style={styles.imgWrap}>
-                    <img src={c.imageUrl} alt={c.title} style={styles.img} />
+                  <div className="event-card-img-wrap">
+                    <img src={c.imageUrl} alt={c.title} className="event-card-img" />
                   </div>
                 )}
                 <div style={styles.cardBody}>
@@ -209,12 +209,14 @@ const styles = {
     fontWeight: 600,
     color: "#213547",
     margin: 0,
+    overflowWrap: "anywhere",
   },
   cardDesc: {
     fontSize: 15,
     color: "#425266",
     lineHeight: 1.5,
     margin: 0,
+    overflowWrap: "anywhere",
   },
 };
 

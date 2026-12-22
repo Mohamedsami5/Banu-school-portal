@@ -207,8 +207,8 @@ export default function ManageStudents() {
 
   return (
     <div>
-      <div style={styles.header}>
-        <h2 style={styles.title}>Manage Students</h2>
+      <div className="page-header-row">
+        <h2 className="page-title" style={styles.title}>Manage Students</h2>
         <button
           onClick={() => {
             handleCancel();
@@ -227,7 +227,7 @@ export default function ManageStudents() {
       )}
 
       {showForm && (
-        <div style={styles.formCard}>
+        <div className="section-card" style={styles.formCard}>
           <h3 style={styles.formTitle}>
             {selectedStudent ? "Edit Student" : "Add New Student"}
           </h3>
@@ -278,7 +278,7 @@ export default function ManageStudents() {
                 backgroundColor: selectedStudent ? "#eef2ff" : styles.input.backgroundColor,
               }}
             />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div className="form-grid-2">
               <select
                 value={formData.className}
                 onChange={(e) => setFormData({ ...formData, className: e.target.value })}
@@ -316,7 +316,7 @@ export default function ManageStudents() {
               onChange={(e) => setFormData({ ...formData, parentEmail: e.target.value })}
               style={styles.input}
             />
-            <div style={styles.buttonGroup}>
+            <div className="button-group-responsive" style={styles.buttonGroup}>
               <button
                 type="button"
                 onClick={handleCancel}
@@ -340,7 +340,7 @@ export default function ManageStudents() {
         </div>
       )}
 
-      <div style={styles.tableCard}>
+      <div className="section-card responsive-table-wrap" style={styles.tableCard}>
         {loading ? (
           <div style={styles.emptyState}>
             Loading students...
@@ -361,8 +361,8 @@ export default function ManageStudents() {
 
       {/* View Modal */}
       {showModal && selectedStudent && (
-        <div style={styles.modalOverlay} onClick={() => setShowModal(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowModal(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Student Details</h3>
               <button 
@@ -372,40 +372,40 @@ export default function ManageStudents() {
                 ×
               </button>
             </div>
-            <div style={styles.modalContent}>
+            <div className="responsive-modal-body" style={styles.modalContent}>
 
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Roll No:</strong>
                 <span>{selectedStudent.rollNo}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Student Name:</strong>
                 <span>{selectedStudent.name}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Email:</strong>
                 <span>{selectedStudent.email}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Password:</strong>
                 <span>{selectedStudent.password}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Class:</strong>
                 <span>{selectedStudent.className}</span>
               </div>
-              <div style={styles.detailRow}>                <strong>Section:</strong>
+              <div className="detail-row" style={styles.detailRow}>                <strong>Section:</strong>
                 <span>{selectedStudent.section || "A"}</span>
               </div>
-              <div style={styles.detailRow}>                <strong>Parent Name:</strong>
+              <div className="detail-row" style={styles.detailRow}>                <strong>Parent Name:</strong>
                 <span>{selectedStudent.parentName}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Parent Email:</strong>
                 <span>{selectedStudent.parentEmail}</span>
               </div>
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button
                 style={styles.editButton}
                 onClick={() => {
@@ -428,8 +428,8 @@ export default function ManageStudents() {
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && selectedStudent && (
-        <div style={styles.modalOverlay} onClick={() => setShowDeleteConfirm(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowDeleteConfirm(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Confirm Delete</h3>
               <button 
@@ -439,11 +439,11 @@ export default function ManageStudents() {
                 ×
               </button>
             </div>
-            <div style={styles.modalContent}>
+            <div className="responsive-modal-body" style={styles.modalContent}>
               <p>Are you sure you want to delete <strong>{selectedStudent.name}</strong>?</p>
               <p style={styles.warningText}>This action cannot be undone.</p>
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button
                 style={styles.deleteButton}
                 onClick={handleDeleteConfirm}
@@ -521,6 +521,7 @@ const styles = {
     gap: 16,
   },
   input: {
+    width: "100%",
     padding: "12px 16px",
     fontSize: 14,
     border: "1px solid #e0e4e8",
@@ -578,7 +579,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    zIndex: 1000,
+    zIndex: 1300,
   },
   modal: {
     background: "white",

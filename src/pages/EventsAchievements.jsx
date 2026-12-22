@@ -106,8 +106,8 @@ export default function EventsAchievements() {
 
   return (
     <div>
-      <div style={styles.header}>
-        <h2 style={styles.title}>Events & Achievements</h2>
+      <div className="page-header-row">
+        <h2 className="page-title" style={styles.title}>Events & Achievements</h2>
         <button
           type="button"
           style={styles.addButton}
@@ -120,7 +120,7 @@ export default function EventsAchievements() {
       {error && <div style={styles.error}>{error}</div>}
 
       {showForm && (
-        <form onSubmit={handleSubmit} style={styles.formCard}>
+        <form onSubmit={handleSubmit} className="section-card" style={styles.formCard}>
           <h3 style={styles.formTitle}>Add Event or Achievement</h3>
 
           <div style={styles.formGroup}>
@@ -193,13 +193,13 @@ export default function EventsAchievements() {
         ) : (
           items.map((item) => (
             <div key={item._id} style={styles.card}>
-              <div style={styles.cardContent}>
+              <div className="event-card-content">
                 {item.imagePath && (
-                  <div style={styles.imgWrap}>
+                  <div className="event-card-img-wrap">
                     <img
                       src={imageUrl(item.imagePath)}
                       alt={item.title}
-                      style={styles.img}
+                      className="event-card-img"
                     />
                   </div>
                 )}
@@ -398,6 +398,7 @@ const styles = {
     fontWeight: 600,
     color: "#213547",
     margin: 0,
+    overflowWrap: "anywhere",
   },
   cardDesc: {
     fontSize: 15,
@@ -405,6 +406,7 @@ const styles = {
     lineHeight: 1.5,
     margin: 0,
     flex: 1,
+    overflowWrap: "anywhere",
   },
   deleteBtn: {
     alignSelf: "flex-start",

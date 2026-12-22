@@ -10,10 +10,10 @@ const PASS_MARK  = 35;
 
 // ── Colour palette for each exam bar ──────────────────────────────────────────
 const EXAM_COLORS = {
-  Quarterly:   "#667eea",
-  MidTerm:     "#43e97b",
-  HalfYearly:  "#fa709a",
-  Annual:      "#f6d365",
+  Quarterly:   "#1e2d4d",
+  MidTerm:     "#0f766e",
+  HalfYearly:  "#c98a3e",
+  Annual:      "#4c1d3d",
 };
 
 // ── Custom tooltip shown on bar hover ─────────────────────────────────────────
@@ -483,12 +483,12 @@ export default function EnterMarks() {
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
     <div>
-      <h2 style={styles.pageTitle}>Enter Student Marks</h2>
+      <h2 className="page-title" style={styles.pageTitle}>Enter Student Marks</h2>
 
       {/* ════════════════════════════════════════════════════════════════════════
           SECTION 1 — Submit Marks
       ════════════════════════════════════════════════════════════════════════ */}
-      <section style={styles.card}>
+      <section className="section-card" style={styles.card}>
         <h3 style={styles.sectionTitle}>Submit Marks</h3>
 
         {!teacherId ? (
@@ -500,7 +500,7 @@ export default function EnterMarks() {
         ) : (
           <form onSubmit={handleBulkMarkSubmit}>
             {/* Filter row */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12, marginBottom: 12 }}>
+            <div className="form-grid-4" style={{ marginBottom: 12 }}>
               <div style={styles.formGroup}>
                 <label style={styles.label}>Class</label>
                 <select
@@ -567,6 +567,7 @@ export default function EnterMarks() {
                     {marksLoading && (
                       <p style={{ ...styles.placeholder, marginBottom: 8 }}>Loading existing marks…</p>
                     )}
+                    <div className="responsive-table-wrap">
                     <table style={styles.table}>
                       <thead>
                         <tr>
@@ -623,8 +624,9 @@ export default function EnterMarks() {
                         })}
                       </tbody>
                     </table>
+                    </div>
 
-                    <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 12 }}>
+                    <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 12, flexWrap: "wrap" }}>
                       <button
                         type="button"
                         style={{
@@ -653,7 +655,7 @@ export default function EnterMarks() {
           SECTION 2 — Progress Charts (only when class + section + subject set)
       ════════════════════════════════════════════════════════════════════════ */}
       {selectedClass && selectedSection && selectedSubject && (
-        <section style={{ ...styles.card, marginTop: 20 }}>
+        <section className="section-card chart-card" style={{ ...styles.card, marginTop: 20 }}>
           <h3 style={styles.sectionTitle}>Performance Analytics</h3>
           <p style={{ color: "#6b7280", fontSize: 13, marginTop: -8, marginBottom: 16 }}>
             Only <strong>Approved</strong> marks are shown. Pass mark = 35.
@@ -682,7 +684,7 @@ export default function EnterMarks() {
       {/* ════════════════════════════════════════════════════════════════════════
           SECTION 3 — Submitted Marks table
       ════════════════════════════════════════════════════════════════════════ */}
-      <section style={{ ...styles.card, marginTop: 20 }}>
+      <section className="section-card" style={{ ...styles.card, marginTop: 20 }}>
         <h3 style={styles.sectionTitle}>Submitted Marks</h3>
 
         {marksList.length === 0 ? (
@@ -738,6 +740,7 @@ export default function EnterMarks() {
               }
 
               return (
+                <div className="responsive-table-wrap">
                 <table style={styles.table}>
                   <thead>
                     <tr>
@@ -773,6 +776,7 @@ export default function EnterMarks() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               );
             })()}
           </>
@@ -927,8 +931,10 @@ const chartStyles = {
     background: "#f8f9ff",
     border: "1px solid #e0e4e8",
     borderRadius: 12,
-    padding: "20px 24px",
+    padding: "16px 14px",
     marginBottom: 20,
+    minWidth: 0,
+    overflow: "hidden",
   },
   title: {
     fontSize: 16,

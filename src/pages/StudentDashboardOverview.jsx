@@ -317,12 +317,12 @@ export default function StudentDashboardOverview({ user }) {
 
   return (
     <div>
-      <h2 style={styles.title}>Welcome back, {name}</h2>
+      <h2 className="page-title" style={styles.title}>Welcome back, {name}</h2>
       <p style={styles.subtitle}>
         Use the sidebar to view your marks, homework, events, and announcements.
       </p>
 
-      <div style={styles.cards}>
+      <div className="stats-grid-4" style={{ marginBottom: 24 }}>
         <DashboardCard title="Total Marks" value={loading ? "…" : stats.marks} index={0} onClick={() => openSection("marks")} />
         <DashboardCard title="Total Homework" value={loading ? "…" : stats.homework} index={1} onClick={() => openSection("homework")} />
         <DashboardCard title="Total Events" value={loading ? "…" : stats.events} index={2} onClick={() => openSection("events")} />
@@ -332,7 +332,7 @@ export default function StudentDashboardOverview({ user }) {
       {error && <div style={styles.error}>{error}</div>}
       {notificationsError && <div style={styles.error}>{notificationsError}</div>}
 
-      <div style={styles.block}>
+      <div className="section-card" style={styles.block}>
         <h3 style={styles.blockTitle}>Notifications</h3>
         {notificationsLoading ? (
           <p style={styles.muted}>Loading...</p>
@@ -373,15 +373,15 @@ export default function StudentDashboardOverview({ user }) {
 
 function DashboardCard({ title, value, index = 0, onClick }) {
   const cardColors = [
-    { gradient: "linear-gradient(135deg, #6b5fd2 0%, #5a4fcf 100%)" },
-    { gradient: "linear-gradient(135deg, #00c2ff 0%, #00a6ff 100%)" },
-    { gradient: "linear-gradient(135deg, #ff6aa2 0%, #ff6f85 100%)" },
-    { gradient: "linear-gradient(135deg, #f7a63c 0%, #f9cf62 100%)" },
+    { gradient: "linear-gradient(135deg, #121c33 0%, #24375f 100%)" },
+    { gradient: "linear-gradient(135deg, #164e63 0%, #0f766e 100%)" },
+    { gradient: "linear-gradient(135deg, #7c4d1a 0%, #c98a3e 100%)" },
+    { gradient: "linear-gradient(135deg, #4c1d3d 0%, #8a2c50 100%)" },
   ];
   const scheme = cardColors[index % cardColors.length];
 
   return (
-    <div style={{ ...styles.card, background: scheme.gradient }} onClick={onClick} role="button">
+    <div className="summary-card" style={{ ...styles.card, background: scheme.gradient }} onClick={onClick} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onClick?.(e); }}>
       <div style={styles.cardTitle}>{title}</div>
       <div style={styles.cardValue}>{value}</div>
     </div>
@@ -413,7 +413,7 @@ const styles = {
   card: {
     padding: 18,
     borderRadius: 12,
-    minWidth: 200,
+    minWidth: 0,
     color: "white",
     boxShadow: "0 8px 20px rgba(33,53,71,0.06)",
     cursor: "pointer",

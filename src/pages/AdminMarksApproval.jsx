@@ -141,14 +141,14 @@ export default function AdminMarksApproval() {
   // RENDER
   // ==============================
   return (
-    <div style={styles.container}>
-      <h2 style={styles.title}>Marks Approval</h2>
+    <div className="section-card" style={styles.container}>
+      <h2 className="page-title" style={styles.title}>Marks Approval</h2>
 
       {error && <div style={styles.error}>{error}</div>}
       {success && <div style={styles.success}>{success}</div>}
 
       {/* Filter bar */}
-      <div style={styles.controls}>
+      <div className="filter-bar" style={styles.controls}>
         <div style={styles.searchWrap}>
           <span style={styles.searchIcon}>🔍</span>
           <input
@@ -181,7 +181,7 @@ export default function AdminMarksApproval() {
       ) : filteredMarks.length === 0 ? (
         <p style={styles.emptyText}>No records match your filters.</p>
       ) : (
-        <div style={styles.tableWrapper}>
+        <div className="responsive-table-wrap" style={styles.tableWrapper}>
           <table style={styles.table}>
             <thead>
               <tr>
@@ -285,9 +285,10 @@ function statusBadgeStyle(status) {
 
 const styles = {
   container: {
-    padding: 32,
+    padding: 20,
     background: "#f4f6fa",
-    minHeight: "100vh",
+    minHeight: "100%",
+    borderRadius: 12,
   },
   title: {
     fontSize: 28,
@@ -354,9 +355,10 @@ const styles = {
   // ── Table ──
   tableWrapper: {
     borderRadius: 12,
-    overflow: "hidden",
+    overflowX: "auto",
     boxShadow: "0 4px 20px rgba(102, 126, 234, 0.1)",
     border: "1px solid #e8eaf0",
+    background: "#fff",
   },
   table: {
     width: "100%",

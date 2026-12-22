@@ -12,10 +12,10 @@ const EXAM_TYPES = ["Quarterly", "MidTerm", "HalfYearly", "Annual"];
 const PASS_MARK  = 35;
 
 const EXAM_COLORS = {
-  Quarterly:  "#667eea",
-  MidTerm:    "#43e97b",
-  HalfYearly: "#fa709a",
-  Annual:     "#f6d365",
+  Quarterly:  "#1e2d4d",
+  MidTerm:    "#0f766e",
+  HalfYearly: "#c98a3e",
+  Annual:     "#4c1d3d",
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -88,7 +88,7 @@ function ClassAvgChart({ className, section, subject }) {
   const chartData = data?.averages ?? [];
 
   return (
-    <div style={card}>
+    <div className="chart-card" style={card}>
       <p style={cardTitle}>Class Average — Exam Wise</p>
       {!className || !section || !subject ? (
         <p style={hint}>Select class, section and subject to view.</p>
@@ -143,7 +143,7 @@ function PassFailChart({ className, section, subject, examType }) {
     : [];
 
   return (
-    <div style={card}>
+    <div className="chart-card" style={card}>
       <p style={cardTitle}>Pass / Fail Distribution</p>
       {!ready ? (
         <p style={hint}>Select class, section, subject and exam type.</p>
@@ -208,7 +208,7 @@ function StudentProgressChart({ className, section, subject, students }) {
   );
 
   return (
-    <div style={card}>
+    <div className="chart-card" style={card}>
       <p style={cardTitle}>Student Performance</p>
 
       {/* Student picker */}
@@ -496,9 +496,9 @@ function AnalyticsPanel({ teacherId }) {
       />
 
       {/* ── Charts grid ── */}
-      <div style={chartsGrid}>
+      <div className="analytics-charts-grid">
         {/* Class Average — spans full width */}
-        <div style={{ gridColumn: "span 2" }}>
+        <div className="analytics-span-full">
           <ClassAvgChart className={selClass} section={selSection} subject={selSubject} />
         </div>
 
@@ -838,10 +838,10 @@ export default function TeacherDashboard() {
 
   return (
     <div>
-      <h2 style={styles.pageTitle}>Dashboard</h2>
+      <h2 className="page-title" style={styles.pageTitle}>Dashboard</h2>
 
       {/* Summary cards */}
-      <div style={styles.cards}>
+      <div className="stats-grid-3" style={{ marginBottom: 32 }}>
         <SummaryCard
           title="Classes Today"
           value={loading ? "…" : stats.classesToday}
@@ -1014,12 +1014,6 @@ const filterRow = {
   borderRadius: 12,
   padding: "16px 20px",
   boxShadow: "0 2px 8px rgba(102,126,234,0.06)",
-};
-
-const chartsGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(2, 1fr)",
-  gap: 16,
 };
 
 const fg = { display: "flex", flexDirection: "column" };

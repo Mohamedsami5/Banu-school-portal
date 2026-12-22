@@ -46,7 +46,7 @@ export default function ParentHomework({ child, allChildren = [] }) {
 
   return (
     <div>
-      <h2 style={styles.title}>Homework</h2>
+      <h2 className="page-title" style={styles.title}>Homework</h2>
       <p style={styles.subtitle}>Assigned homework for your child (view-only).</p>
       {error && <div style={styles.error}>{error}</div>}
       {loading ? (
@@ -56,8 +56,8 @@ export default function ParentHomework({ child, allChildren = [] }) {
       ) : (
         <div style={styles.list}>
           {homework.map((hw) => (
-            <div key={hw._id} style={styles.card}>
-              <div style={styles.cardHead}>
+            <div key={hw._id} className="section-card" style={styles.card}>
+              <div className="card-header-wrap" style={styles.cardHead}>
                 <h3 style={styles.cardTitle}>{hw.title || "Untitled"}</h3>
                 <span style={styles.subject}>{hw.subject || "-"}</span>
               </div>
@@ -97,10 +97,11 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
+    flexWrap: "wrap",
     gap: 8,
     marginBottom: 8,
   },
-  cardTitle: { margin: 0, color: "#213547", fontSize: 17, fontWeight: 600 },
+  cardTitle: { margin: 0, color: "#213547", fontSize: 17, fontWeight: 600, overflowWrap: "anywhere" },
   subject: { color: "#667eea", fontSize: 13, fontWeight: 600 },
   desc: { margin: "0 0 8px 0", color: "#425266", fontSize: 14, lineHeight: 1.5 },
   meta: { margin: 0, color: "#6b7280", fontSize: 13 },

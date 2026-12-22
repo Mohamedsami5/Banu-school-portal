@@ -99,9 +99,9 @@ export default function TeacherHomeworkSubmissions() {
 
   return (
     <div>
-      <h2 style={styles.title}>Homework Submissions</h2>
+      <h2 className="page-title" style={styles.title}>Homework Submissions</h2>
 
-      <div style={styles.controls}>
+      <div className="filter-bar" style={styles.controls}>
         <div style={styles.searchWrap}>
           <span style={styles.searchIcon}>🔍</span>
           <input
@@ -135,7 +135,7 @@ export default function TeacherHomeworkSubmissions() {
       ) : filtered.length === 0 ? (
         <p style={styles.emptyText}>No submissions found.</p>
       ) : (
-        <div style={styles.tableWrapper}>
+        <div className="responsive-table-wrap" style={styles.tableWrapper}>
           <table style={styles.table}>
             <thead>
               <tr>
@@ -286,9 +286,10 @@ const styles = {
   },
   tableWrapper: {
     borderRadius: 12,
-    overflow: "hidden",
+    overflowX: "auto",
     boxShadow: "0 4px 20px rgba(102, 126, 234, 0.1)",
     border: "1px solid #e8eaf0",
+    background: "#fff",
   },
   table: {
     width: "100%",

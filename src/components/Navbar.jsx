@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
+import BanuLogo from "./BanuLogo";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,23 +16,7 @@ export default function Navbar() {
         {/* Logo and portal name */}
         <Link to="/" className="navbar-brand">
           <div className="navbar-logo">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <rect width="40" height="40" rx="8" fill="url(#grad)" />
-              <defs>
-                <linearGradient id="grad" x1="0" y1="0" x2="40" y2="40">
-                  <stop offset="0%" stopColor="#4facfe" />
-                  <stop offset="100%" stopColor="#00f2fe" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M20 8L28 14v10H12V14L20 8M20 20v6M12 26h16"
-                stroke="white"
-                strokeWidth="1.5"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <BanuLogo size={38} tone="light" />
           </div>
           <span className="school-name">BANU School Portal</span>
         </Link>

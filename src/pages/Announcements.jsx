@@ -143,8 +143,8 @@ export default function Announcements() {
 
   return (
     <div>
-      <div style={styles.header}>
-        <h2 style={styles.title}>Announcements</h2>
+      <div className="page-header-row">
+        <h2 className="page-title" style={styles.title}>Announcements</h2>
         <button 
           className="add-button"
           style={styles.addButton}
@@ -161,7 +161,7 @@ export default function Announcements() {
       )}
 
       {showAddForm && (
-        <div style={styles.formCard}>
+        <div className="section-card" style={styles.formCard}>
           <h3 style={styles.formTitle}>Create New Announcement</h3>
           <div style={styles.formGroup}>
             <label style={styles.label}>Title</label>
@@ -215,7 +215,7 @@ export default function Announcements() {
           </div>
         ) : (
           announcements.map((announcement) => (
-            <div key={announcement.id} className="announcement-card" style={styles.announcementCard}>
+            <div key={announcement.id} className="announcement-card section-card" style={styles.announcementCard}>
               <div style={styles.announcementHeader}>
                 <div style={styles.announcementTitleRow}>
                   <h3 style={styles.announcementTitle}>{announcement.title}</h3>
@@ -397,7 +397,8 @@ const styles = {
     fontWeight: 600,
     color: "#213547",
     margin: 0,
-    flex: 1,
+    overflowWrap: "anywhere",
+    flex: "1 1 200px",
   },
   priorityBadge: {
     padding: "4px 12px",
@@ -418,7 +419,8 @@ const styles = {
   },
   announcementMeta: {
     display: "flex",
-    gap: 16,
+    flexWrap: "wrap",
+    gap: 12,
     fontSize: 13,
     color: "#90a4ae",
   },
@@ -433,6 +435,7 @@ const styles = {
     color: "#425266",
     lineHeight: 1.6,
     margin: 0,
+    overflowWrap: "anywhere",
   },
 };
 

@@ -218,8 +218,8 @@ export default function StudentLeaveApplication() {
 
   return (
     <div style={styles.wrapper}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Leave Application</h2>
+      <div className="section-card" style={styles.card}>
+        <h2 className="page-title" style={styles.title}>Leave Application</h2>
         <p style={styles.subtitle}>
           Submit a leave request. Status will be updated by your teacher/admin.
           You can select past dates (up to 10 days ago) or any date from today onward. Medical leave must be at least 2 days.
@@ -252,7 +252,7 @@ export default function StudentLeaveApplication() {
         )}
 
         <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.fieldRow}>
+          <div className="form-field-row">
             <div style={styles.field}>
               <label style={styles.label}>Leave Type</label>
               <select
@@ -312,14 +312,14 @@ export default function StudentLeaveApplication() {
         </form>
       </div>
 
-      <div style={styles.card}>
+      <div className="section-card" style={styles.card}>
         <h3 style={styles.sectionTitle}>My Leave Applications</h3>
         {loading ? (
           <p style={styles.muted}>Loading...</p>
         ) : leaves.length === 0 ? (
           <p style={styles.muted}>No leave applications yet.</p>
         ) : (
-          <div style={styles.tableWrapper}>
+          <div className="responsive-table-wrap" style={styles.tableWrapper}>
             <table style={styles.table}>
               <thead>
                 <tr>
@@ -444,8 +444,7 @@ const styles = {
     gap: 12,
   },
   field: {
-    flex: 1,
-    minWidth: 200,
+    minWidth: 0,
     display: "flex",
     flexDirection: "column",
     gap: 4,
@@ -456,6 +455,7 @@ const styles = {
     color: "#374151",
   },
   input: {
+    width: "100%",
     borderRadius: 8,
     border: "1px solid #d1d5db",
     padding: "8px 10px",

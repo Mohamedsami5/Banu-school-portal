@@ -1,9 +1,9 @@
 import React from "react";
 
 const cardColors = [
-  { gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-  { gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'},
-  { gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'},
+  { gradient: "linear-gradient(135deg, #121c33 0%, #24375f 100%)", accent: "#dfa455" },
+  { gradient: "linear-gradient(135deg, #164e63 0%, #0f766e 100%)", accent: "#99f6e4" },
+  { gradient: "linear-gradient(135deg, #7c4d1a 0%, #c98a3e 100%)", accent: "#fde68a" },
 ];
 
 export default function SummaryCard({ title, value, index = 0, onClick }) {
@@ -43,7 +43,7 @@ const styles = {
     background: '#fff',
     padding: 24,
     borderRadius: 16,
-    minWidth: 220,
+    minWidth: 0,
     boxShadow: '0 8px 24px rgba(102, 126, 234, 0.2)',
     display: 'flex',
     alignItems: 'center',

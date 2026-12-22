@@ -247,15 +247,15 @@ export default function Homework() {
 
   return (
     <div>
-      <h2 style={styles.pageTitle}>Homework</h2>
+      <h2 className="page-title" style={styles.pageTitle}>Homework</h2>
       {loadError && (
         <div style={styles.errorBanner}>
           {loadError}
         </div>
       )}
-      <section style={styles.card}>
+      <section className="section-card" style={styles.card}>
         <h3 style={styles.sectionTitle}>Assign Homework</h3>
-        <form onSubmit={handleAssignHomework} style={styles.formGrid}>
+        <form onSubmit={handleAssignHomework} className="form-grid-3" style={{ marginBottom: 8 }}>
                   <div style={styles.formGroup}>
                     <label style={styles.label}>Class</label>
                     <select
@@ -334,7 +334,7 @@ export default function Homework() {
                       style={styles.input}
                     />
                   </div>
-                  <div style={{ gridColumn: "1 / -1", display: "flex", gap: 12, alignItems: "center" }}>
+                  <div style={{ gridColumn: "1 / -1", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                     <button
                       type="submit"
                       style={{
@@ -365,11 +365,12 @@ export default function Homework() {
                 </form>
               </section>
 
-              <section style={styles.card}>
+              <section className="section-card" style={styles.card}>
                 <h3 style={styles.sectionTitle}>Assigned Homework</h3>
                 {homeworkList.length === 0 ? (
                   <p style={styles.placeholder}>No homework assigned yet.</p>
                 ) : (
+                  <div className="responsive-table-wrap">
                   <table style={styles.table}>
                     <thead>
                       <tr>
@@ -409,13 +410,14 @@ export default function Homework() {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
       </section>
 
       {/* Homework Modal */}
       {showHwModal && selectedHomework && (
-        <div style={styles.modalOverlay} onClick={closeHwModal}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={closeHwModal}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
 
             {/* ── VIEW MODE ── */}
             {modalMode === "view" && (
@@ -424,28 +426,28 @@ export default function Homework() {
                   <h3 style={styles.modalTitle}>Homework Details</h3>
                   <button style={styles.closeButton} onClick={closeHwModal}>×</button>
                 </div>
-                <div style={styles.modalContent}>
-                  <div style={styles.detailRow}>
+                <div className="responsive-modal-body" style={styles.modalContent}>
+                  <div className="detail-row" style={styles.detailRow}>
                     <strong>Title</strong>
                     <span>{selectedHomework.title}</span>
                   </div>
-                  <div style={styles.detailRow}>
+                  <div className="detail-row" style={styles.detailRow}>
                     <strong>Class</strong>
                     <span>{selectedHomework.className}</span>
                   </div>
-                  <div style={styles.detailRow}>
+                  <div className="detail-row" style={styles.detailRow}>
                     <strong>Section</strong>
                     <span>{selectedHomework.section}</span>
                   </div>
-                  <div style={styles.detailRow}>
+                  <div className="detail-row" style={styles.detailRow}>
                     <strong>Subject</strong>
                     <span>{selectedHomework.subject}</span>
                   </div>
-                  <div style={styles.detailRow}>
+                  <div className="detail-row" style={styles.detailRow}>
                     <strong>Due Date</strong>
                     <span>{selectedHomework.dueDate ? new Date(selectedHomework.dueDate).toLocaleDateString() : "-"}</span>
                   </div>
-                  <div style={styles.detailRow}>
+                  <div className="detail-row" style={styles.detailRow}>
                     <strong>Posted</strong>
                     <span>{new Date(selectedHomework.createdAt || selectedHomework.postedAt || Date.now()).toLocaleString()}</span>
                   </div>
@@ -455,7 +457,7 @@ export default function Homework() {
                   </div>
                   {editMessage && <p style={styles.errorText}>{editMessage}</p>}
                 </div>
-                <div style={styles.modalFooter}>
+                <div className="responsive-modal-footer" style={{ ...styles.modalFooter, gap: 10 }}>
                   <button style={styles.deleteButton} onClick={() => setModalMode("delete")}>Delete</button>
                   <button style={styles.editButton} onClick={enterEditMode}>Edit</button>
                   <button style={styles.closeModalButton} onClick={closeHwModal}>Close</button>
@@ -470,8 +472,8 @@ export default function Homework() {
                   <h3 style={styles.modalTitle}>Edit Homework</h3>
                   <button style={styles.closeButton} onClick={closeHwModal}>×</button>
                 </div>
-                <form onSubmit={handleEditHomework}>
-                  <div style={styles.modalContent}>
+                <form onSubmit={handleEditHomework} style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
+                  <div className="responsive-modal-body" style={styles.modalContent}>
                     <div style={styles.editField}>
                       <label style={styles.editLabel}>Title</label>
                       <input
@@ -505,7 +507,7 @@ export default function Homework() {
                     </div>
                     {editMessage && <p style={styles.errorText}>{editMessage}</p>}
                   </div>
-                  <div style={styles.modalFooter}>
+                  <div className="responsive-modal-footer" style={{ ...styles.modalFooter, gap: 10 }}>
                     <button
                       type="button"
                       style={styles.closeModalButton}
@@ -532,7 +534,7 @@ export default function Homework() {
                   <h3 style={styles.modalTitle}>Confirm Delete</h3>
                   <button style={styles.closeButton} onClick={closeHwModal}>×</button>
                 </div>
-                <div style={styles.modalContent}>
+                <div className="responsive-modal-body" style={styles.modalContent}>
                   <p style={styles.confirmText}>
                     Are you sure you want to delete the homework{" "}
                     <strong>"{selectedHomework.title}"</strong>?
@@ -541,7 +543,7 @@ export default function Homework() {
                   </p>
                   {editMessage && <p style={styles.errorText}>{editMessage}</p>}
                 </div>
-                <div style={styles.modalFooter}>
+                <div className="responsive-modal-footer" style={{ ...styles.modalFooter, gap: 10 }}>
                   <button
                     style={styles.closeModalButton}
                     onClick={() => { setModalMode("view"); setEditMessage(""); }}
@@ -707,7 +709,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    zIndex: 1000,
+    zIndex: 1300,
   },
   modal: {
     background: "white",

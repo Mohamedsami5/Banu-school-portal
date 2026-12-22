@@ -49,7 +49,7 @@ export default function StudentEventsView() {
 
   return (
     <div>
-      <h2 style={styles.title}>Events & Achievements</h2>
+      <h2 className="page-title" style={styles.title}>Events & Achievements</h2>
       <p style={styles.subtitle}>School events and achievements (read-only)</p>
       {error && <div style={styles.error}>{error}</div>}
       <div style={styles.list}>
@@ -60,10 +60,10 @@ export default function StudentEventsView() {
         ) : (
           items.map((item) => (
             <div key={item._id} style={styles.card}>
-              <div style={styles.cardContent}>
+              <div className="event-card-content">
                 {item.imagePath && (
-                  <div style={styles.imgWrap}>
-                    <img src={imageUrl(item.imagePath)} alt={item.title} style={styles.img} />
+                  <div className="event-card-img-wrap">
+                    <img src={imageUrl(item.imagePath)} alt={item.title} className="event-card-img" />
                   </div>
                 )}
                 <div style={styles.cardBody}>
@@ -178,6 +178,7 @@ const styles = {
     fontWeight: 600,
     color: "#213547",
     margin: 0,
+    overflowWrap: "anywhere",
   },
   cardDesc: {
     fontSize: 15,
@@ -185,6 +186,7 @@ const styles = {
     lineHeight: 1.5,
     margin: 0,
     flex: 1,
+    overflowWrap: "anywhere",
   },
 };
 

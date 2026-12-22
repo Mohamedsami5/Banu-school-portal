@@ -151,7 +151,7 @@ export default function StudentHomework({ user }) {
   if (error) {
     return (
       <div>
-        <h2 style={styles.title}>Homework</h2>
+        <h2 className="page-title" style={styles.title}>Homework</h2>
         <div style={styles.error}>{error}</div>
       </div>
     );
@@ -164,13 +164,13 @@ export default function StudentHomework({ user }) {
           ? Back to Homework
         </button>
 
-        <h2 style={styles.title}>Homework Details</h2>
+        <h2 className="page-title" style={styles.title}>Homework Details</h2>
         <p style={styles.subtitle}>
           Class {className}-{section}
         </p>
 
-        <div style={styles.detailCard}>
-          <div style={styles.detailHeader}>
+        <div className="section-card" style={styles.detailCard}>
+          <div className="card-header-wrap" style={styles.detailHeader}>
             <h3 style={styles.detailTitle}>{selected.title || "Untitled"}</h3>
             <span style={styles.subject}>{selected.subject || "—"}</span>
           </div>
@@ -178,7 +178,7 @@ export default function StudentHomework({ user }) {
           <p style={styles.detailDesc}>{selected.description || "No description provided."}</p>
         </div>
 
-        <div style={styles.submissionCard}>
+        <div className="section-card" style={styles.submissionCard}>
           <h3 style={styles.sectionTitle}>Your Submission</h3>
           {submissionLoading ? (
             <p style={styles.submissionMeta}>Loading submission...</p>
@@ -216,7 +216,7 @@ export default function StudentHomework({ user }) {
           )}
         </div>
 
-        <div style={styles.submitCard}>
+        <div className="section-card" style={styles.submitCard}>
           <h3 style={styles.sectionTitle}>Submit Homework</h3>
           <form onSubmit={handleSubmit} style={styles.form}>
             <div style={styles.formGroup}>
@@ -253,7 +253,7 @@ export default function StudentHomework({ user }) {
 
   return (
     <div>
-      <h2 style={styles.title}>Homework</h2>
+      <h2 className="page-title" style={styles.title}>Homework</h2>
       <p style={styles.subtitle}>
         Assignments for Class {className}-{section}
       </p>

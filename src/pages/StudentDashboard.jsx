@@ -9,13 +9,25 @@ import StudentEventsView from "./StudentEventsView";
 import StudentAnnouncementsView from "./StudentAnnouncementsView";
 import StudentLeaveApplication from "./StudentLeaveApplication";
 import ChangePasswordCard from "../components/ChangePasswordCard";
+import useIsMobile from "../hooks/useIsMobile";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [page, setPage] = useState("overview");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen || !isMobile) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen, isMobile]);
 
   useEffect(() => {
     const stored = localStorage.getItem("user");
@@ -78,18 +90,25 @@ export default function StudentDashboard() {
   }
 
   return (
-    <div style={styles.appRoot}>
+    <div className="portal-shell" style={styles.appRoot}>
       <Header
         title="Student Dashboard"
         onLogout={handleLogout}
         admin={user}
-        onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        onToggleSidebar={() => {
+          if (isMobile) setIsMobileMenuOpen((prev) => !prev);
+          else setIsSidebarCollapsed((prev) => !prev);
+        }}
       />
 
-      <div style={styles.container}>
+      <div className="portal-body" style={styles.container}>
         <StudentSidebar
           active={page}
           isCollapsed={isSidebarCollapsed}
+          isMobile={isMobile}
+          isOpen={isMobile && isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+          mobileTitle="Student Menu"
           onNavigate={(id) => {
             if (id === "logout") {
               handleLogout();
@@ -99,7 +118,7 @@ export default function StudentDashboard() {
           }}
         />
 
-        <main style={styles.main}>{renderMain()}</main>
+        <main className="portal-main">{renderMain()}</main>
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export default function ParentAnnouncements() {
 
   return (
     <div>
-      <h2 style={styles.title}>Announcements</h2>
+      <h2 className="page-title" style={styles.title}>Announcements</h2>
       <p style={styles.subtitle}>All school announcements (read-only).</p>
       {error && <div style={styles.error}>{error}</div>}
       {loading ? (
@@ -37,8 +37,8 @@ export default function ParentAnnouncements() {
       ) : (
         <div style={styles.list}>
           {announcements.map((a) => (
-            <div key={a._id} style={styles.card}>
-              <div style={styles.head}>
+            <div key={a._id} className="section-card" style={styles.card}>
+              <div className="card-header-wrap" style={styles.head}>
                 <h3 style={styles.cardTitle}>{a.title || "-"}</h3>
                 <span style={styles.priority}>{(a.priority || "medium").toUpperCase()}</span>
               </div>
@@ -73,8 +73,8 @@ const styles = {
     boxShadow: "0 4px 16px rgba(102, 126, 234, 0.1)",
     borderLeft: "4px solid #667eea",
   },
-  head: { display: "flex", justifyContent: "space-between", gap: 8, marginBottom: 8 },
-  cardTitle: { margin: 0, fontSize: 18, color: "#213547" },
+  head: { display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 8 },
+  cardTitle: { margin: 0, fontSize: 18, color: "#213547", overflowWrap: "anywhere" },
   priority: {
     background: "#667eea",
     color: "white",

@@ -3,12 +3,24 @@ import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import { API_BASE } from "../config/api";
+import useIsMobile from "../hooks/useIsMobile";
 
 export default function TeacherLayout() {
   const navigate = useNavigate();
   const location = useLocation();
+  const isMobile = useIsMobile();
   const [teacher, setTeacher] = useState(null);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen || !isMobile) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen, isMobile]);
 
   useEffect(() => {
     const s = localStorage.getItem("user");
@@ -92,11 +104,28 @@ export default function TeacherLayout() {
   };
 
   return (
-    <div style={styles.appRoot}>
-      <Header title="Teacher Portal" onLogout={handleLogout} admin={teacher} onToggleSidebar={() => setIsCollapsed(!isCollapsed)} />
-      <div style={styles.container}>
-        <Sidebar items={menuItems} active={getActive()} isCollapsed={isCollapsed} onNavigate={handleNavigate} />
-        <main style={styles.main}>
+    <div className="portal-shell" style={styles.appRoot}>
+      <Header
+        title="Teacher Portal"
+        onLogout={handleLogout}
+        admin={teacher}
+        onToggleSidebar={() => {
+          if (isMobile) setIsMobileMenuOpen((prev) => !prev);
+          else setIsCollapsed((prev) => !prev);
+        }}
+      />
+      <div className="portal-body portal-body--teacher">
+        <Sidebar
+          items={menuItems}
+          active={getActive()}
+          isCollapsed={isCollapsed}
+          isMobile={isMobile}
+          isOpen={isMobile && isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+          mobileTitle="Teacher Menu"
+          onNavigate={handleNavigate}
+        />
+        <main className="portal-main portal-main--teacher">
           <Outlet />
         </main>
       </div>

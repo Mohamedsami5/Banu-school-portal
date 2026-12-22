@@ -383,8 +383,8 @@ export default function ManageTeachers() {
 
   return (
     <div>
-      <div style={styles.header}>
-        <h2 style={styles.title}>Manage Teachers</h2>
+      <div className="page-header-row">
+        <h2 className="page-title" style={styles.title}>Manage Teachers</h2>
         <button
           onClick={() => {
             if (showForm) handleCancel(); else openAddMode();
@@ -402,7 +402,7 @@ export default function ManageTeachers() {
       )}
 
       {showForm && (
-        <div style={styles.formCard}>
+        <div className="section-card" style={styles.formCard}>
           <h3 style={styles.formTitle}>
             {mode === "edit" ? (!selectedTeacher ? "Edit Teacher — Select a teacher to edit" : "Edit Teacher") : "Add New Teacher"}
           </h3>
@@ -411,7 +411,7 @@ export default function ManageTeachers() {
             <input type="text" name="fake-username" autoComplete="username" style={{ display: "none" }} />
             <input type="password" name="fake-password" autoComplete="new-password" style={{ display: "none" }} />
             {mode === "edit" && !selectedTeacher ? (
-              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                 <select
                   value={editTeacherId}
                   onChange={(e) => setEditTeacherId(e.target.value)}
@@ -473,12 +473,12 @@ export default function ManageTeachers() {
               </div>
             )} 
             <div style={styles.teachingSection}>
-              <div style={styles.teachingHeader}>
+              <div className="card-header-wrap" style={styles.teachingHeader}>
                 <span style={styles.teachingTitle}>Assign Class & Subjects</span>
                 <button type="button" onClick={addTeachingRow} style={styles.addRowButton}>+ Add class/subject</button>
               </div> 
               {formData.teaching.map((row, index) => (
-                <div key={index} style={styles.teachingRow}>
+                <div key={index} className="form-grid-teaching">
                   <select
                     value={row.className}
                     onChange={(e) => updateTeaching(index, "className", e.target.value)}
@@ -520,7 +520,7 @@ export default function ManageTeachers() {
             {selectedTeacher && (
               <div style={{ borderTop: "1px solid #f3f4f6", paddingTop: 12 }}>
                 <h4 style={{ margin: "8px 0 6px 0", fontSize: 15, color: "#213547" }}>Admin Actions</h4>
-                <div style={{ display: "flex", gap: 8 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <button type="button" onClick={() => setShowPasswordModal(true)} style={styles.adminButton}>Change Teacher Password</button>
                   <button type="button" onClick={() => setShowEmailModal(true)} style={styles.adminButton}>Change Teacher Email</button>
                 </div>
@@ -548,7 +548,7 @@ export default function ManageTeachers() {
               />
               <small style={styles.helpText}>Date when the teacher joined the school (Admin only)</small>
             </div> 
-            <div style={styles.buttonGroup}>
+            <div className="button-group-responsive" style={styles.buttonGroup}>
               <button
                 type="button"
                 onClick={handleCancel}
@@ -567,7 +567,7 @@ export default function ManageTeachers() {
         </div>
       )}
 
-      <div style={styles.tableCard}>
+      <div className="section-card responsive-table-wrap" style={styles.tableCard}>
         {loading ? (
           <div style={styles.emptyState}>
             Loading teachers...
@@ -588,8 +588,8 @@ export default function ManageTeachers() {
 
       {/* View Modal */}
       {showModal && selectedTeacher && (
-        <div style={styles.modalOverlay} onClick={() => setShowModal(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowModal(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Teacher Details</h3>
               <button 
@@ -599,20 +599,20 @@ export default function ManageTeachers() {
                 ×
               </button>
             </div>
-            <div style={styles.modalContent}>
-              <div style={styles.detailRow}>
+            <div className="responsive-modal-body" style={styles.modalContent}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Name:</strong>
                 <span>{selectedTeacher.name}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Email:</strong>
                 <span>{selectedTeacher.email}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Status:</strong>
                 <span>{selectedTeacher.status}</span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Date of Joining:</strong>
                 <span>
                   {selectedTeacher.dateOfJoining 
@@ -620,7 +620,7 @@ export default function ManageTeachers() {
                     : "Not set"}
                 </span>
               </div>
-              <div style={styles.detailRow}>
+              <div className="detail-row" style={styles.detailRow}>
                 <strong>Teaching Assignments:</strong>
                 <div style={styles.teachingAssignmentsList}>
                   {Array.isArray(selectedTeacher.teaching) && selectedTeacher.teaching.length > 0 ? (
@@ -640,7 +640,7 @@ export default function ManageTeachers() {
                 </div>
               </div>
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button
                 style={styles.editButton}
                 onClick={() => {
@@ -663,8 +663,8 @@ export default function ManageTeachers() {
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && selectedTeacher && (
-        <div style={styles.modalOverlay} onClick={() => setShowDeleteConfirm(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowDeleteConfirm(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Confirm Delete</h3>
               <button 
@@ -674,11 +674,11 @@ export default function ManageTeachers() {
                 ×
               </button>
             </div>
-            <div style={styles.modalContent}>
+            <div className="responsive-modal-body" style={styles.modalContent}>
               <p>Are you sure you want to delete <strong>{selectedTeacher.name}</strong>?</p>
               <p style={styles.warningText}>This action cannot be undone.</p>
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button
                 style={styles.deleteButton}
                 onClick={handleDeleteConfirm}
@@ -698,18 +698,18 @@ export default function ManageTeachers() {
 
       {/* Admin change password modal */}
       {showPasswordModal && (
-        <div style={styles.modalOverlay} onClick={() => setShowPasswordModal(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowPasswordModal(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Change Teacher Password (Admin)</h3>
               <button style={styles.closeButton} onClick={() => setShowPasswordModal(false)}>×</button>
             </div>
-            <div style={styles.modalContent}>
-              <p>Enter new password and type <strong>CONFIRM</strong> to authorize this admin action.</p>
+            <div className="responsive-modal-body" style={{ ...styles.modalContent, display: "flex", flexDirection: "column", gap: 12 }}>
+              <p style={{ margin: 0 }}>Enter new password and type <strong>CONFIRM</strong> to authorize this admin action.</p>
               <input type="password" placeholder="New password" value={credentialPassword} onChange={(e) => setCredentialPassword(e.target.value)} style={styles.input} />
               <input type="text" placeholder="Type CONFIRM to authorize" value={credentialConfirm} onChange={(e) => setCredentialConfirm(e.target.value)} style={styles.input} />
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button style={styles.cancelModalButton} onClick={() => setShowPasswordModal(false)}>Cancel</button>
               <button style={styles.editButton} onClick={handleChangePassword}>Confirm</button>
             </div>
@@ -719,18 +719,18 @@ export default function ManageTeachers() {
 
       {/* Admin change email modal */}
       {showEmailModal && (
-        <div style={styles.modalOverlay} onClick={() => setShowEmailModal(false)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className="responsive-modal-overlay" style={styles.modalOverlay} onClick={() => setShowEmailModal(false)}>
+          <div className="responsive-modal" style={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>Change Teacher Email (Admin)</h3>
               <button style={styles.closeButton} onClick={() => setShowEmailModal(false)}>×</button>
             </div>
-            <div style={styles.modalContent}>
-              <p>Enter new email and type <strong>CONFIRM</strong> to authorize this admin action.</p>
+            <div className="responsive-modal-body" style={{ ...styles.modalContent, display: "flex", flexDirection: "column", gap: 12 }}>
+              <p style={{ margin: 0 }}>Enter new email and type <strong>CONFIRM</strong> to authorize this admin action.</p>
               <input type="email" placeholder="New email" value={credentialEmail} onChange={(e) => setCredentialEmail(e.target.value)} style={styles.input} />
               <input type="text" placeholder="Type CONFIRM to authorize" value={credentialConfirm} onChange={(e) => setCredentialConfirm(e.target.value)} style={styles.input} />
             </div>
-            <div style={styles.modalFooter}>
+            <div className="responsive-modal-footer" style={styles.modalFooter}>
               <button style={styles.cancelModalButton} onClick={() => setShowEmailModal(false)}>Cancel</button>
               <button style={styles.editButton} onClick={handleChangeEmail}>Confirm</button>
             </div>
@@ -838,6 +838,7 @@ const styles = {
     cursor: "pointer",
   },
   input: {
+    width: "100%",
     padding: "12px 16px",
     fontSize: 14,
     border: "1px solid #e0e4e8",
@@ -895,7 +896,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    zIndex: 1000,
+    zIndex: 1300,
   },
   modal: {
     background: "white",

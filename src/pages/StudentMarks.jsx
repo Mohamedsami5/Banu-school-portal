@@ -66,7 +66,7 @@ export default function StudentMarks({ user }) {
 
   return (
     <div>
-      <h2 style={styles.title}>My Marks</h2>
+      <h2 className="page-title" style={styles.title}>My Marks</h2>
       <p style={styles.subtitle}>
         Approved marks for Roll No. {rollNo}, Class {className}-{section}
       </p>
@@ -75,7 +75,7 @@ export default function StudentMarks({ user }) {
           <p>No approved marks yet. Marks will appear here once your teacher submits and admin approves them.</p>
         </div>
       ) : (
-        <div style={styles.tableWrap}>
+        <div className="responsive-table-wrap responsive-table-wrap--compact" style={styles.tableWrap}>
           <table style={styles.table}>
             <thead>
               <tr>
@@ -143,7 +143,7 @@ const styles = {
     background: "white",
     borderRadius: 12,
     boxShadow: "0 4px 16px rgba(102, 126, 234, 0.1)",
-    overflow: "hidden",
+    overflowX: "auto",
   },
   table: {
     width: "100%",

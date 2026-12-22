@@ -198,10 +198,10 @@ export default function TeacherFeedback() {
 
   return (
     <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto" }}>
-      <h2 style={styles.pageTitle}>Student Feedback</h2>
+      <h2 className="page-title" style={styles.pageTitle}>Student Feedback</h2>
 
       {/* Give Feedback section (top) */}
-      <section style={styles.card}>
+      <section className="section-card" style={styles.card}>
         <h3 style={styles.sectionTitle}>Give Feedback</h3>
 
         {!teacher || classes.length === 0 ? (
@@ -211,14 +211,7 @@ export default function TeacherFeedback() {
           </p>
         ) : (
           <>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr auto",
-                gap: 12,
-                marginBottom: 16,
-              }}
-            >
+            <div className="form-grid-feedback-filter" style={{ marginBottom: 16 }}>
               <div style={styles.formGroup}>
                 <label style={styles.label}>Class</label>
                 <select
@@ -324,7 +317,7 @@ export default function TeacherFeedback() {
                   </div>
                 </div>
 
-                <div style={styles.tableWrap}>
+                <div className="responsive-table-wrap responsive-table-wrap--compact responsive-table-wrap--scrollable" style={styles.tableWrap}>
                   <table style={styles.table}>
                     <thead>
                       <tr>
@@ -351,14 +344,14 @@ export default function TeacherFeedback() {
       </section>
 
       {/* Saved Feedback section (below Give Feedback) */}
-      <section style={{ ...styles.card, marginTop: 24 }}>
+      <section className="section-card" style={{ ...styles.card, marginTop: 24 }}>
         <h3 style={styles.sectionTitle}>Saved Feedback</h3>
         {isLoadingSaved ? (
           <p style={styles.placeholder}>Loading saved feedback...</p>
         ) : savedFeedbacks.length === 0 ? (
           <p style={styles.placeholder}>No feedback saved yet.</p>
         ) : (
-          <div style={styles.tableWrap}>
+          <div className="responsive-table-wrap responsive-table-wrap--scrollable" style={styles.tableWrap}>
             <table style={styles.table}>
               <thead>
                 <tr>

@@ -48,7 +48,7 @@ export default function ParentMarks({ child, allChildren = [] }) {
 
   return (
     <div>
-      <h2 style={styles.title}>Marks</h2>
+      <h2 className="page-title" style={styles.title}>Marks</h2>
       <p style={styles.subtitle}>Approved marks only for your child.</p>
       {error && <div style={styles.error}>{error}</div>}
       {loading ? (
@@ -56,7 +56,7 @@ export default function ParentMarks({ child, allChildren = [] }) {
       ) : marks.length === 0 ? (
         <div style={styles.empty}>No approved marks available.</div>
       ) : (
-        <div style={styles.card}>
+        <div className="responsive-table-wrap responsive-table-wrap--compact" style={styles.card}>
           <table style={styles.table}>
             <thead>
               <tr>
@@ -105,7 +105,7 @@ const styles = {
     background: "white",
     borderRadius: 16,
     boxShadow: "0 10px 30px rgba(17, 24, 39, 0.06)",
-    overflow: "hidden",
+    overflowX: "auto",
     border: "1px solid rgba(148, 163, 184, 0.18)",
   },
   table: { width: "100%", borderCollapse: "collapse", fontSize: 14 },

@@ -226,13 +226,16 @@ export default function DashboardOverview() {
     <div style={styles.container}>
       <h2 style={styles.title}>Dashboard Overview</h2>
 
-      <div style={styles.cards}>
+      <div className="stats-grid-4">
         {cards.map((card, index) => (
           <div
             key={card.key}
+            className="summary-card"
             style={{ ...styles.card, background: gradients[index % gradients.length] }}
             onClick={() => openSection(card.key)}
             role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") openSection(card.key); }}
           >
             <div style={styles.cardTitle}>{card.label}</div>
             <div style={styles.cardValue}>{loading ? "..." : card.value}</div>
@@ -263,7 +266,7 @@ export default function DashboardOverview() {
               Clear
             </button>
           </div>
-          <div style={styles.tableCard}>{renderTableContent()}</div>
+          <div className="responsive-table-wrap" style={styles.tableCard}>{renderTableContent()}</div>
         </div>
       )}
     </div>
@@ -271,10 +274,10 @@ export default function DashboardOverview() {
 }
 
 const gradients = [
-  "linear-gradient(135deg, #756bcd 0%, #5a4fcf 100%)",
-  "linear-gradient(135deg, #70ceea 0%, #00a6ff 100%)",
-  "linear-gradient(135deg, #e4a0ba 0%, #ff6f85 100%)",
-  "linear-gradient(135deg, #d1b186 0%, #f9cf62 100%)",
+  "linear-gradient(135deg, #121c33 0%, #24375f 100%)",
+  "linear-gradient(135deg, #164e63 0%, #0f766e 100%)",
+  "linear-gradient(135deg, #7c4d1a 0%, #c98a3e 100%)",
+  "linear-gradient(135deg, #4c1d3d 0%, #8a2c50 100%)",
 ];
 
 const styles = {
@@ -296,8 +299,8 @@ const styles = {
     gap: 16,
   },
   card: {
-    minWidth: 180,
-    padding: "14px 16px",
+    minWidth: 0,
+    padding: "16px 18px",
     borderRadius: 10,
     color: "white",
     boxShadow: "0 8px 20px rgba(31,41,55,0.12)",

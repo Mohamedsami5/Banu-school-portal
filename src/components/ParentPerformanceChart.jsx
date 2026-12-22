@@ -26,7 +26,7 @@ ChartJS.register(
 );
 
 const EXAM_ORDER = ["Quarterly", "MidTerm", "HalfYearly", "Annual"];
-const BAR_COLORS = ["#6379ff", "#38e66b", "#ff6f9d", "#f6d365"];
+const BAR_COLORS = ["#1e2d4d", "#0f766e", "#c98a3e", "#3b5998"];
 const PASS_MARK = 35;
 
 const passMarkLabelPlugin = {
@@ -169,6 +169,8 @@ const styles = {
   canvasWrap: {
     height: 250,
     width: "100%",
+    minWidth: 0,
+    position: "relative",
   },
   note: {
     marginTop: 10,

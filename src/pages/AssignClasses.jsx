@@ -38,14 +38,15 @@ export default function AssignClasses() {
 
   return (
     <div>
-      <h2 style={styles.pageTitle}>Assigned Classes</h2>
-      <section style={styles.card}>
+      <h2 className="page-title" style={styles.pageTitle}>Assigned Classes</h2>
+      <section className="section-card" style={styles.card}>
         <h3 style={styles.sectionTitle}>Your Teaching Assignments</h3>
         {!teacherId ? (
           <p style={styles.placeholder}>Unable to load your profile.</p>
         ) : assignments.length === 0 ? (
           <p style={styles.placeholder}>No classes assigned yet. Contact your administrator.</p>
         ) : (
+          <div className="responsive-table-wrap responsive-table-wrap--compact">
           <table style={styles.table}>
             <thead>
               <tr>
@@ -64,11 +65,12 @@ export default function AssignClasses() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
 
       {assignments.length > 0 && (
-        <section style={styles.card}>
+        <section className="section-card" style={styles.card}>
           <h3 style={styles.sectionTitle}>Summary</h3>
           <div style={styles.summaryGrid}>
             <div style={styles.summaryItem}>
