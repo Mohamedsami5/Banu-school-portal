@@ -1,0 +1,608 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BANU School Portal — Admin Marks Approval
+   Natural Dashboard Palette: Navy #1f3347 | Forest Green #2d5a3f | Warm Cream
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ama-container {
+  padding: 22px;
+  background: #f5f3ee;
+  border: 1px solid #e2e6e1;
+  border-radius: 14px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.ama-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.ama-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1f3347;
+  letter-spacing: -0.02em;
+}
+
+.ama-total-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b6a62;
+}
+
+/* ── Exam Selection Cards ── */
+.ama-exam-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.ama-exam-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #d7ded8;
+  background: #fcfbf8;
+  color: #1f3347;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(31, 51, 71, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  font-family: inherit;
+}
+
+.ama-exam-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--exam-accent, #2d5a3f);
+  box-shadow: 0 8px 20px rgba(31, 51, 71, 0.1);
+}
+
+.ama-exam-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(45, 90, 63, 0.22);
+}
+
+.ama-exam-card.is-active {
+  background: var(--exam-gradient, linear-gradient(135deg, #1f3347 0%, #2c4a63 100%));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(31, 51, 71, 0.2);
+}
+
+.ama-exam-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ama-exam-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--exam-accent, #2d5a3f);
+  flex-shrink: 0;
+}
+
+.ama-exam-card.is-active .ama-exam-dot {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.ama-exam-label {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ama-exam-count {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ama-exam-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ama-exam-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #ecefe9;
+  color: #3e4f46;
+}
+
+.ama-exam-chip.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ama-exam-chip.is-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ama-exam-card.is-active .ama-exam-chip {
+  background: rgba(255, 255, 255, 0.18);
+  color: #f8faf9;
+}
+
+/* ── Active Exam Section Wrapper ── */
+.ama-panel {
+  background: #fcfbf8;
+  border: 1px solid #e2e6e1;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(31, 51, 71, 0.05);
+}
+
+.ama-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6eae5;
+}
+
+.ama-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ama-section-accent {
+  width: 4px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--exam-accent, #1f3347);
+  flex-shrink: 0;
+}
+
+.ama-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.ama-section-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e8f1eb;
+  color: #214530;
+  border: 1px solid #cfe0d5;
+}
+
+.ama-section-summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5b6a62;
+}
+
+/* ── Filter Bar ── */
+.ama-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ama-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.ama-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #647068;
+  pointer-events: none;
+}
+
+.ama-search-input {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  border-radius: 8px;
+  border: 1px solid #d4dcd6;
+  font-size: 13.5px;
+  color: #1f3347;
+  background: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ama-search-input:focus {
+  border-color: #2d5a3f;
+  box-shadow: 0 0 0 3px rgba(45, 90, 63, 0.12);
+}
+
+.ama-select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #d4dcd6;
+  font-size: 13.5px;
+  color: #1f3347;
+  background: #ffffff;
+  cursor: pointer;
+  min-width: 148px;
+  outline: none;
+}
+
+.ama-select:focus {
+  border-color: #2d5a3f;
+  box-shadow: 0 0 0 3px rgba(45, 90, 63, 0.12);
+}
+
+.ama-page-size-select {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #d4dcd6;
+  font-size: 13px;
+  color: #1f3347;
+  background: #ffffff;
+  cursor: pointer;
+  outline: none;
+}
+
+.ama-refresh-btn {
+  padding: 9px 16px;
+  background: #1f3347;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.14s ease;
+}
+
+.ama-refresh-btn:hover {
+  background: #2d5a3f;
+  transform: translateY(-1px);
+}
+
+.ama-clear-btn {
+  padding: 8px 14px;
+  background: #eef2ef;
+  color: #1f3347;
+  border: 1px solid #cbd5ce;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.16s ease;
+}
+
+.ama-clear-btn:hover {
+  background: #e1e8e3;
+}
+
+/* ── Alerts ── */
+.ama-alert {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ama-alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.ama-alert-success {
+  background: #e8f5ec;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* ── Table ── */
+.ama-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #dfe4de;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ama-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: #ffffff;
+}
+
+.ama-table thead th {
+  padding: 12px 14px;
+  text-align: left;
+  background: #1f3347;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid #2d5a3f;
+  white-space: nowrap;
+}
+
+.ama-table tbody tr {
+  transition: background 0.12s ease;
+}
+
+.ama-table tbody tr:nth-child(even) {
+  background: #f8f9f7;
+}
+
+.ama-table tbody tr:hover {
+  background: #edf3ef;
+}
+
+.ama-table tbody td {
+  padding: 11px 14px;
+  color: #2c3a34;
+  border-bottom: 1px solid #ecefe9;
+  vertical-align: middle;
+}
+
+.ama-marks-cell {
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.ama-action-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ama-btn-approve {
+  padding: 5px 11px;
+  background: #2d5a3f;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.ama-btn-approve:hover:not(:disabled) {
+  background: #234932;
+}
+
+.ama-btn-reject {
+  padding: 5px 11px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.ama-btn-reject:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.ama-btn-delete {
+  padding: 5px 11px;
+  background: #64748b;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12.5px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.ama-btn-delete:hover:not(:disabled) {
+  background: #475569;
+}
+
+.ama-btn-approve:disabled,
+.ama-btn-reject:disabled,
+.ama-btn-delete:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ama-no-action {
+  color: #94a3b8;
+  font-size: 14px;
+  padding: 0 4px;
+}
+
+/* ── Pagination Bar ── */
+.ama-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e6eae5;
+}
+
+.ama-pagination-info {
+  font-size: 13px;
+  color: #526158;
+  font-weight: 500;
+}
+
+.ama-pagination-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ama-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #d4dcd6;
+  background: #ffffff;
+  color: #1f3347;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ama-page-btn:hover:not(:disabled):not(.is-active) {
+  background: #eef2ef;
+  border-color: #9fb2a6;
+}
+
+.ama-page-btn.is-active {
+  background: #1f3347;
+  border-color: #1f3347;
+  color: #ffffff;
+}
+
+.ama-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ama-page-ellipsis {
+  padding: 0 4px;
+  color: #647068;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── Empty / Loading States ── */
+.ama-state-box {
+  padding: 40px 20px;
+  text-align: center;
+  background: #f8f9f7;
+  border: 1px dashed #cdd6cf;
+  border-radius: 10px;
+}
+
+.ama-state-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.ama-state-title {
+  margin: 0 0 6px 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.ama-state-text {
+  margin: 0 0 14px 0;
+  font-size: 13.5px;
+  color: #5b6a62;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .ama-exam-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ama-container {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .ama-title {
+    font-size: 21px;
+  }
+
+  .ama-panel {
+    padding: 14px 12px;
+  }
+
+  .ama-exam-grid {
+    gap: 10px;
+  }
+
+  .ama-exam-card {
+    padding: 12px 13px;
+  }
+
+  .ama-exam-count {
+    font-size: 22px;
+  }
+
+  .ama-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ama-search-wrap,
+  .ama-select,
+  .ama-page-size-select,
+  .ama-refresh-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ama-pagination {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ama-pagination-controls {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .ama-exam-grid {
+    grid-template-columns: 1fr;
+  }
+}
