@@ -1,41 +1,38 @@
 .section {
-  padding: 88px 24px;
+  padding: 76px 24px;
 }
 
 .section-white {
-  background-color: #faf8f3;
+  background-color: #fdfcfa;
 }
 
 .section-light {
-  background: #f1ede4;
+  background-color: #f3f1eb;
 }
 
 .section-container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
 
 .section-title {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(32px, 4vw, 48px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #121c33;
-  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+  color: #1f3347;
+  margin: 0 0 10px 0;
 }
 
 .section-subtitle {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 21px;
-  color: #526076;
-  max-width: 620px;
+  font-size: 15.5px;
+  color: #5b6d65;
+  max-width: 600px;
   margin: 0 auto;
 }
 
@@ -48,7 +45,7 @@
 .section-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
 .section-row {
@@ -56,72 +53,69 @@
   justify-content: space-between;
 }
 
-/* Editorial Cards */
 .card {
-  padding: 32px 26px;
-  border-radius: 16px;
+  padding: 28px 24px;
+  border-radius: 14px;
   background: #ffffff;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-  border: 1px solid rgba(18, 28, 51, 0.08);
+  border: 1px solid #e2e6e1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  box-shadow: 0 6px 24px rgba(18, 28, 51, 0.04);
+  box-shadow: 0 4px 16px rgba(31, 51, 71, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 44px rgba(18, 28, 51, 0.1);
-  border-color: rgba(201, 138, 62, 0.38);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(31, 51, 71, 0.08);
+  border-color: #c3d9cb;
 }
 
-.card-blue { border-top: 3px solid #1e2d4d; }
-.card-blue .card-icon { background: rgba(30, 45, 77, 0.08); color: #1e2d4d; }
+.card-blue { border-top: 3px solid #1f3347; }
+.card-blue .card-icon { background: #edf2f6; color: #1f3347; }
 
-.card-teal { border-top: 3px solid #0f766e; }
-.card-teal .card-icon { background: rgba(15, 118, 110, 0.08); color: #0f766e; }
+.card-teal { border-top: 3px solid #2d5a3f; }
+.card-teal .card-icon { background: #e8f1eb; color: #2d5a3f; }
 
-.card-purple { border-top: 3px solid #4338ca; }
-.card-purple .card-icon { background: rgba(67, 56, 202, 0.08); color: #4338ca; }
+.card-purple { border-top: 3px solid #486581; }
+.card-purple .card-icon { background: #eef3f7; color: #486581; }
 
-.card-orange { border-top: 3px solid #c98a3e; }
-.card-orange .card-icon { background: rgba(201, 138, 62, 0.12); color: #b4772d; }
+.card-orange { border-top: 3px solid #52675a; }
+.card-orange .card-icon { background: #edf2ef; color: #52675a; }
 
 .card-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
-  margin-bottom: 18px;
+  font-size: 25px;
+  margin-bottom: 16px;
 }
 
 .card-title {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 23px;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #121c33;
-  margin: 0 0 10px 0;
+  color: #1f3347;
+  margin: 0 0 8px 0;
 }
 
 .card-description {
-  font-size: 14.5px;
-  color: #526076;
-  line-height: 1.62;
+  font-size: 14px;
+  color: #5b6d65;
+  line-height: 1.6;
   margin: 0;
 }
 
 @media (max-width: 768px) {
   .section {
-    padding: 60px 16px;
+    padding: 56px 16px;
   }
 
   .section-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
   .section-grid {
@@ -129,6 +123,6 @@
   }
 
   .card {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
 }

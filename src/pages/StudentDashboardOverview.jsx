@@ -373,10 +373,10 @@ export default function StudentDashboardOverview({ user }) {
 
 function DashboardCard({ title, value, index = 0, onClick }) {
   const cardColors = [
-    { gradient: "linear-gradient(135deg, #121c33 0%, #24375f 100%)" },
-    { gradient: "linear-gradient(135deg, #164e63 0%, #0f766e 100%)" },
-    { gradient: "linear-gradient(135deg, #7c4d1a 0%, #c98a3e 100%)" },
-    { gradient: "linear-gradient(135deg, #4c1d3d 0%, #8a2c50 100%)" },
+    { gradient: "linear-gradient(135deg, #1f3347 0%, #2c4a63 100%)" },
+    { gradient: "linear-gradient(135deg, #2d5a3f 0%, #3d7552 100%)" },
+    { gradient: "linear-gradient(135deg, #486581 0%, #5c7a94 100%)" },
+    { gradient: "linear-gradient(135deg, #52675a 0%, #687f70 100%)" },
   ];
   const scheme = cardColors[index % cardColors.length];
 

@@ -1,15 +1,15 @@
 .navbar {
   position: sticky;
   top: 0;
-  background: rgba(12, 20, 37, 0.9);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(223, 164, 85, 0.22);
-  box-shadow: 0 8px 30px rgba(4, 9, 20, 0.28);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e6e1;
+  box-shadow: 0 2px 14px rgba(31, 51, 71, 0.06);
   z-index: 1000;
 }
 
 .navbar-container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -21,15 +21,13 @@
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
-  color: #f8f5ef;
-  transition: opacity 0.25s ease;
+  color: #1f3347;
 }
 
 .navbar-brand:hover {
-  opacity: 0.9;
-  color: #f8f5ef;
+  color: #2d5a3f;
 }
 
 .navbar-logo {
@@ -39,18 +37,17 @@
 }
 
 .school-name {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #f8f5ef;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #1f3347;
 }
 
 .navbar-menu {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .navbar-items {
@@ -64,20 +61,17 @@
 .nav-link {
   display: block;
   padding: 8px 14px;
-  color: rgba(245, 242, 235, 0.8);
+  color: #465750;
   text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
   border-radius: 8px;
   transition: all 0.2s ease;
 }
 
 .nav-link:hover {
-  background: rgba(223, 164, 85, 0.14);
-  color: #e3b46e;
+  background: #e8f1eb;
+  color: #2d5a3f;
 }
 
 .navbar .login-button {
@@ -86,24 +80,21 @@
   justify-content: center;
   padding: 9px 22px;
   margin: 0 0 0 8px;
-  background: linear-gradient(135deg, #c98a3e 0%, #dfa455 100%);
-  color: #0e1628;
+  background: #1f3347;
+  color: #ffffff;
   text-decoration: none;
   border: none;
   border-radius: 8px;
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: all 0.22s ease;
-  box-shadow: 0 6px 18px rgba(201, 138, 62, 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(31, 51, 71, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .navbar .login-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(201, 138, 62, 0.42);
-  color: #0e1628;
+  background: #2d5a3f;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .mobile-menu-toggle {
@@ -119,7 +110,7 @@
 .mobile-menu-toggle span {
   width: 24px;
   height: 2px;
-  background: #f8f5ef;
+  background: #1f3347;
   border-radius: 2px;
   transition: all 0.3s ease;
 }
@@ -150,11 +141,11 @@
     top: 70px;
     left: 0;
     right: 0;
-    background: rgba(12, 20, 37, 0.98);
+    background: #fcfbf8;
     flex-direction: column;
     width: 100%;
     padding: 0 16px;
-    border-top: 1px solid rgba(223, 164, 85, 0.16);
+    border-top: 1px solid #e2e6e1;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease, padding 0.3s ease;
@@ -183,6 +174,6 @@
 
 @media (max-width: 480px) {
   .school-name {
-    font-size: 18px;
+    font-size: 16px;
   }
 }

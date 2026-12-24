@@ -1,283 +1,201 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   BANU School Portal — Cinematic Architectural Login Experience
+   BANU School Portal — Right-Side Layered Glassmorphism Login Page
+   Inspired by the B-Mart reference screenshot (adapted for school portal)
+   Palette:
+     Warm champagne: #E8D5BB | Soft sage: #DCE8DC
+     Light translucent glass: rgba(232, 239, 226, 0.78)
+     Forest green: #294638 | Deep navy: #243447 | Warm charcoal: #26332D
    ═══════════════════════════════════════════════════════════════════════════ */
 
-.campus-3d-host {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
-  background: #0c1425;
-}
-
-.campus-3d-fallback {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 68% 58% at 74% 62%, rgba(217, 155, 82, 0.34) 0%, rgba(168, 102, 56, 0.16) 36%, transparent 72%),
-    radial-gradient(ellipse 55% 40% at 80% 100%, rgba(235, 178, 96, 0.18) 0%, transparent 65%),
-    linear-gradient(180deg, #091122 0%, #16243f 56%, #242129 100%);
-}
-
-.campus-3d-canvas {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-
-.campus-3d-host.is-ready .campus-3d-canvas {
-  opacity: 1;
-}
-
-.campus-3d-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(9, 17, 34, 0.8) 0%, rgba(9, 17, 34, 0.38) 44%, rgba(9, 17, 34, 0.16) 100%),
-    linear-gradient(180deg, rgba(9, 17, 34, 0.42) 0%, transparent 26%, transparent 74%, rgba(9, 17, 34, 0.62) 100%);
-}
-
-/* ── Page Frame ── */
 .login-page {
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 28px 40px 24px;
-  background: #0c1425;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 32px clamp(24px, 6vw, 88px);
+  background: #DCE8DC;
   overflow-x: hidden;
   isolation: isolate;
 }
 
-/* ── Cinema HUD Top ── */
-.login-hud-top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.login-bg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/school-campus.jpg");
+  background-size: cover;
+  background-position: 28% center;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+  animation: banuCalmZoom 22s ease-out forwards;
 }
 
-.login-hud-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+.login-bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 34, 28, 0.0) 0%,
+      rgba(22, 34, 28, 0.03) 48%,
+      rgba(24, 38, 32, 0.16) 100%
+    );
 }
 
-.login-hud-wordmark {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #f5f2eb;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+@keyframes banuCalmZoom {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
-.login-hud-chapter {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: #e3b46e;
-  white-space: nowrap;
-}
-
-/* ── Main Asymmetric Split Stage ── */
-.login-stage {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1280px;
-  margin: auto;
-  padding: 36px 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 430px);
-  gap: 56px;
-  align-items: center;
-}
-
-/* ── Left Editorial Storytelling Column ── */
-.login-story {
-  color: #f5f2eb;
-  max-width: 580px;
-  animation: banuFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.login-eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: #e3b46e;
-  margin-bottom: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.login-eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: #dfa455;
-  display: inline-block;
-}
-
-.login-hero-heading {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(48px, 6.2vw, 84px);
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: 0.01em;
-  color: #f8f5ef;
-  margin: 0 0 22px 0;
-  text-shadow: 0 12px 36px rgba(9, 17, 34, 0.55);
-}
-
-.login-hero-heading span {
-  color: #e3b46e;
-}
-
-.login-hero-caption {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(20px, 1.9vw, 24px);
-  font-weight: 500;
-  line-height: 1.42;
-  color: rgba(245, 242, 235, 0.86);
-  margin: 0 0 28px 0;
-  max-width: 470px;
-}
-
-.login-story-ticks {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.login-story-tick {
-  height: 2px;
-  width: 24px;
-  background: rgba(245, 242, 235, 0.28);
-  border-radius: 2px;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
-}
-
-.login-story-tick.is-active {
-  width: 54px;
-  background: #dfa455;
-}
-
-/* ── Right Architectural Login Panel ── */
-.login-container {
-  width: 100%;
-  max-width: 430px;
-  justify-self: end;
-  animation: banuFadeUp 0.85s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
+/* ── Outer Layered Glassmorphism Panel (Right Side on Desktop) ── */
 .login-card {
-  position: relative;
-  background: rgba(250, 248, 243, 0.96);
-  border-radius: 18px;
+  width: 100%;
+  max-width: 472px;
+  border-radius: 28px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(232, 213, 187, 0.62) 0%,
+      rgba(232, 239, 226, 0.68) 48%,
+      rgba(220, 232, 220, 0.64) 100%
+    );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 28px 70px rgba(4, 9, 20, 0.5),
-    0 2px 10px rgba(4, 9, 20, 0.2);
-  padding: 36px 32px 30px;
-  border: 1px solid rgba(223, 164, 85, 0.28);
-  overflow: hidden;
+    0 28px 64px rgba(18, 30, 25, 0.26),
+    0 6px 20px rgba(36, 52, 71, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  padding: 34px 30px 24px;
+  animation: banuFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.login-card-accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #121c33 0%, #c98a3e 55%, #e3b46e 100%);
+@supports not (backdrop-filter: blur(4px)) {
+  .login-card {
+    background: rgba(232, 239, 226, 0.92);
+  }
 }
 
-.login-header {
+/* ── Horizontal Brand Lockup Inside Panel (Logo + Title + Welcome Back) ── */
+.login-brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  margin-bottom: 26px;
+  margin-bottom: 22px;
+}
+
+.login-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
 }
 
 .login-logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 14px;
+  flex-shrink: 0;
 }
 
 .login-title {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 32px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 23px;
   font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #121c33;
-  margin: 0 0 6px 0;
+  letter-spacing: 0.015em;
+  color: #243447;
+  margin: 0;
+  line-height: 1.15;
+  text-align: left;
 }
 
 .login-subtitle {
-  font-size: 13.5px;
-  color: #526076;
-  margin: 0;
-  font-weight: 500;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #26332D;
+  margin: 9px 0 0 0;
+  letter-spacing: 0.01em;
+}
+
+.login-brand-rule {
+  display: block;
+  width: 64px;
+  height: 2.5px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 213, 187, 0.4) 0%,
+    #294638 50%,
+    rgba(232, 213, 187, 0.4) 100%
+  );
+}
+
+/* ── Inner Translucent Form Container (B-Mart Layered Glass Look) ── */
+.login-form-panel {
+  border-radius: 20px;
+  background: rgba(38, 52, 46, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  padding: 22px 22px 20px;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .form-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  color: #eef3ee;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
 }
 
+/* ── High-Contrast Inputs Inside Inner Glass Box ── */
 .form-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #d5d0c6;
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
   font-size: 14px;
-  color: #121c33;
-  background: #ffffff;
+  color: #26332D;
+  background: rgba(246, 245, 240, 0.94);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .form-input:hover {
-  border-color: #b49a74 !important;
+  border-color: #E8D5BB !important;
+  background: #faf9f5;
 }
 
 .form-input:focus {
   outline: none;
-  background: #ffffff;
-  border-color: #1e2d4d !important;
-  box-shadow: 0 0 0 3px rgba(201, 138, 62, 0.2) !important;
+  background: #fbfaf7;
+  border-color: #E8D5BB !important;
+  box-shadow: 0 0 0 3px rgba(232, 213, 187, 0.35) !important;
 }
 
 .form-input::placeholder {
-  color: #9aa3b2;
+  color: #637069;
 }
 
 .password-field {
@@ -298,9 +216,9 @@
   transform: translateY(-50%);
   border: none;
   background: transparent;
-  color: #64748b;
+  color: #294638;
   padding: 6px;
-  border-radius: 8px;
+  border-radius: 9px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -309,42 +227,42 @@
 }
 
 .password-toggle:hover {
-  background: rgba(18, 28, 51, 0.06);
-  color: #121c33;
+  background: rgba(220, 232, 220, 0.85);
+  color: #243447;
 }
 
 .password-toggle:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(201, 138, 62, 0.28);
+  box-shadow: 0 0 0 3px rgba(41, 70, 56, 0.24);
 }
 
-/* Role Selector */
+/* ── Role Selector Pills Inside Inner Glass Box ── */
 .role-selector {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 9px;
 }
 
 .role-option {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 10px 12px;
-  border: 1px solid #d9d4ca;
-  border-radius: 10px;
+  padding: 9.5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .role-option:hover {
-  border-color: #b58d58;
-  background: #fcfaf5;
+  border-color: rgba(232, 213, 187, 0.65);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .role-option input[type="radio"] {
   cursor: pointer;
-  accent-color: #121c33;
+  accent-color: #294638;
   width: 15px;
   height: 15px;
   margin: 0;
@@ -353,74 +271,66 @@
 
 .role-option input[type="radio"]:checked + .role-label {
   font-weight: 700;
-  color: #f5f2eb;
+  color: #26332D;
 }
 
 .role-option:has(input[type="radio"]:checked) {
-  background: #121c33;
-  border-color: #121c33;
-  box-shadow: 0 6px 16px rgba(18, 28, 51, 0.22);
-}
-
-.role-option:has(input[type="radio"]:checked) input[type="radio"] {
-  accent-color: #dfa455;
+  background: linear-gradient(135deg, #E8D5BB 0%, #DCE8DC 100%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 12px rgba(18, 30, 25, 0.22);
 }
 
 .role-label {
   font-size: 13.5px;
-  color: #334155;
+  color: #f4f6f2;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
-/* Error / Notice */
+/* ── Error / Notice ── */
 .error-message {
-  padding: 11px 14px;
-  background: #fef2f2;
+  padding: 10px 14px;
+  background: rgba(254, 242, 242, 0.96);
   border: 1px solid #fecaca;
-  border-radius: 10px;
+  border-radius: 12px;
   color: #991b1b;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
 }
 
 .notice-message {
-  padding: 11px 14px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  border-radius: 10px;
-  color: #0c4a6e;
+  padding: 10px 14px;
+  background: rgba(220, 232, 220, 0.95);
+  border: 1px solid rgba(41, 70, 56, 0.28);
+  border-radius: 12px;
+  color: #26332D;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
 }
 
-/* Submit Button */
+/* ── Login Button ── */
 .login-button {
-  position: relative;
-  overflow: hidden;
-  padding: 13px 24px;
-  background: linear-gradient(135deg, #121c33 0%, #1f3054 100%);
-  color: #f8f5ef;
-  border: 1px solid rgba(223, 164, 85, 0.4);
-  border-radius: 10px;
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 19px;
+  padding: 13px 22px;
+  background: #294638;
+  color: #f4f6f2;
+  border: 1px solid rgba(232, 213, 187, 0.48);
+  border-radius: 999px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-  box-shadow: 0 10px 26px rgba(18, 28, 51, 0.28);
   margin-top: 4px;
+  box-shadow: 0 10px 24px rgba(18, 30, 25, 0.28);
+  transition: background 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .login-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #182745 0%, #273d68 100%);
-  box-shadow: 0 14px 30px rgba(18, 28, 51, 0.36);
-  border-color: #dfa455;
+  background: #243447;
+  border-color: rgba(232, 213, 187, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(18, 30, 25, 0.34);
 }
 
 .login-button:active:not(:disabled) {
@@ -432,143 +342,76 @@
   cursor: not-allowed;
 }
 
+/* ── Footer Below Inner Box ── */
 .login-footer {
   text-align: center;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #e7e2d8;
+  margin-top: 16px;
 }
 
 .login-footer-text {
   font-size: 12.5px;
-  color: #64748b;
+  font-weight: 600;
+  color: #26332D;
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
-/* ── Cinema HUD Bottom Tick Bar ── */
-.login-hud-bottom {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.18em;
-  color: rgba(245, 242, 235, 0.62);
-}
-
-.login-hud-bar {
-  flex: 1;
-  height: 1px;
-  background: rgba(245, 242, 235, 0.2);
-  position: relative;
-  overflow: hidden;
-}
-
-.login-hud-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #c98a3e, #f1c77d);
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   RESPONSIVE BREAKPOINTS
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-@media (max-width: 1024px) {
-  .login-page {
-    padding: 24px 28px 20px;
-  }
-
-  .login-stage {
-    gap: 36px;
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
-  }
-}
-
+/* ── Responsive: Tablet & Mobile ── */
 @media (max-width: 900px) {
   .login-page {
-    padding: 20px 20px 18px;
-  }
-
-  .login-stage {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px 0;
-    max-width: 480px;
-  }
-
-  .login-story {
-    text-align: center;
-    max-width: 100%;
-  }
-
-  .login-eyebrow {
-    margin-bottom: 10px;
-  }
-
-  .login-eyebrow::before {
-    display: none;
-  }
-
-  .login-hero-heading {
-    font-size: 40px;
-    margin-bottom: 10px;
-  }
-
-  .login-hero-caption {
-    font-size: 18px;
-    margin: 0 auto 14px;
-  }
-
-  .login-story-ticks {
     justify-content: center;
+    padding: 24px 18px;
   }
 
-  .login-container {
-    justify-self: center;
-    max-width: 100%;
+  .login-bg-photo {
+    background-position: center center;
+  }
+
+  .login-bg-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(22, 34, 28, 0.08) 0%,
+        rgba(24, 38, 32, 0.2) 100%
+      );
   }
 }
 
 @media (max-width: 600px) {
   .login-page {
-    padding: 16px 14px 16px;
-  }
-
-  .login-hud-chapter {
-    display: none;
-  }
-
-  .login-hud-wordmark {
-    font-size: 15px;
-    letter-spacing: 0.1em;
-  }
-
-  .login-story {
-    display: none;
-  }
-
-  .login-stage {
-    padding: 20px 0;
-    gap: 0;
+    padding: 18px 14px;
   }
 
   .login-card {
-    padding: 28px 20px 24px;
-    border-radius: 16px;
+    padding: 26px 20px 20px;
+    border-radius: 24px;
+  }
+
+  .login-form-panel {
+    padding: 18px 16px 16px;
+    border-radius: 18px;
+  }
+
+  .login-brand-header {
+    margin-bottom: 18px;
+  }
+
+  .login-brand-row {
+    gap: 10px;
   }
 
   .login-title {
-    font-size: 28px;
+    font-size: 19px;
+  }
+
+  .login-subtitle {
+    font-size: 13.5px;
   }
 }
 
 @media (max-width: 480px) {
   .login-form {
-    gap: 15px;
+    gap: 14px;
   }
 
   .role-option {
@@ -579,14 +422,28 @@
 
 @media (max-width: 340px) {
   .login-card {
-    padding: 22px 14px 20px;
+    padding: 20px 14px 16px;
+    border-radius: 20px;
+  }
+
+  .login-brand-row {
+    flex-direction: column;
+    gap: 8px;
   }
 
   .login-title {
-    font-size: 25px;
+    font-size: 17px;
+    text-align: center;
   }
 
   .role-selector {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-bg-photo {
+    animation: none;
+    transform: none;
   }
 }

@@ -297,15 +297,15 @@ function InfoCard({ title, value, icon }) {
 
 const styles = {
   banner: {
-    background: "linear-gradient(135deg, #0e1628 0%, #1d2e50 62%, #4e3b2e 100%)",
-    borderRadius: 18,
-    boxShadow: "0 18px 44px rgba(12, 20, 37, 0.24)",
+    background: "linear-gradient(135deg, #1f3347 0%, #2b4a56 58%, #2d5a3f 100%)",
+    borderRadius: 16,
+    boxShadow: "0 10px 28px rgba(31, 51, 71, 0.16)",
     padding: 22,
     marginBottom: 16,
     color: "white",
     position: "relative",
     overflow: "hidden",
-    border: "1px solid rgba(223, 164, 85, 0.25)",
+    border: "1px solid rgba(255, 255, 255, 0.12)",
   },
   bannerTop: {
     display: "flex",

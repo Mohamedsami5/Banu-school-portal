@@ -1,65 +1,61 @@
 .hero {
   position: relative;
-  min-height: calc(100vh - 70px);
-  min-height: calc(100dvh - 70px);
-  padding: 96px 32px 64px;
+  min-height: 540px;
+  padding: 84px 24px;
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: #0c1425;
+  background: #e9ece8;
   isolation: isolate;
 }
 
+.hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/school-campus.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 52%, rgba(255, 255, 255, 0.18) 100%);
+}
+
 .hero-container {
-  position: relative;
-  z-index: 2;
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   width: 100%;
 }
 
 .hero-content {
-  max-width: 660px;
-  animation: banuFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  color: #e3b46e;
-  margin-bottom: 18px;
+  max-width: 580px;
+  animation: banuFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-title {
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(46px, 6.8vw, 88px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 4.4vw, 48px);
   font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: 0.01em;
-  color: #f8f5ef;
-  margin: 0 0 22px 0;
-  text-transform: uppercase;
-  text-shadow: 0 12px 36px rgba(9, 17, 34, 0.55);
-}
-
-.hero-title span {
-  color: #e3b46e;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1f3347;
+  margin: 0 0 18px 0;
 }
 
 .hero-subtitle {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(20px, 2vw, 25px);
-  line-height: 1.45;
-  color: rgba(245, 242, 235, 0.88);
-  margin: 0 0 34px 0;
-  max-width: 540px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #465750;
+  margin: 0 0 30px 0;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -67,69 +63,49 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 28px;
+  padding: 12px 26px;
   border-radius: 10px;
-  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #c98a3e 0%, #dfa455 100%);
-  color: #0e1628;
-  box-shadow: 0 10px 26px rgba(201, 138, 62, 0.34);
+  background: #1f3347;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(31, 51, 71, 0.18);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(201, 138, 62, 0.45);
-  color: #0e1628;
+  background: #2d5a3f;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background: rgba(15, 23, 42, 0.48);
-  color: #f8f5ef;
-  border: 1px solid rgba(245, 242, 235, 0.45);
-  backdrop-filter: blur(6px);
+  background: #ffffff;
+  color: #1f3347;
+  border: 1px solid #cbd3cd;
 }
 
 .btn-secondary:hover {
-  background: rgba(245, 242, 235, 0.14);
-  border-color: #dfa455;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.hero-scroll-cue {
-  position: absolute;
-  bottom: 24px;
-  left: 32px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  color: rgba(245, 242, 235, 0.65);
-}
-
-.hero-scroll-line {
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, #dfa455, rgba(245, 242, 235, 0.2));
+  background: #eef4f0;
+  border-color: #2d5a3f;
+  color: #2d5a3f;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: 72px 20px 64px;
-    min-height: 540px;
+    padding: 64px 16px;
+    min-height: 440px;
+  }
+
+  .hero-bg-overlay {
+    background: rgba(255, 255, 255, 0.84);
   }
 
   .hero-buttons {
@@ -138,10 +114,5 @@
 
   .btn {
     width: 100%;
-  }
-
-  .hero-scroll-cue {
-    left: 20px;
-    bottom: 18px;
   }
 }

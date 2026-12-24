@@ -10,10 +10,10 @@ const PASS_MARK  = 35;
 
 // ── Colour palette for each exam bar ──────────────────────────────────────────
 const EXAM_COLORS = {
-  Quarterly:   "#1e2d4d",
-  MidTerm:     "#0f766e",
-  HalfYearly:  "#c98a3e",
-  Annual:      "#4c1d3d",
+  Quarterly:   "#1f3347",
+  MidTerm:     "#2d5a3f",
+  HalfYearly:  "#5b7a68",
+  Annual:      "#486581",
 };
 
 // ── Custom tooltip shown on bar hover ─────────────────────────────────────────

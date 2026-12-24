@@ -16,7 +16,7 @@ export default function Navbar() {
         {/* Logo and portal name */}
         <Link to="/" className="navbar-brand">
           <div className="navbar-logo">
-            <BanuLogo size={38} tone="light" />
+            <BanuLogo size={36} tone="navy" />
           </div>
           <span className="school-name">BANU School Portal</span>
         </Link>
