@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import StudentSidebar from "../components/StudentSidebar";
 import StudentDashboardOverview from "./StudentDashboardOverview";
 import StudentMarks from "./StudentMarks";
+import StudentAttendance from "./attendance/StudentAttendance";
 import StudentHomework from "./StudentHomework";
 import StudentEventsView from "./StudentEventsView";
 import StudentAnnouncementsView from "./StudentAnnouncementsView";
@@ -68,6 +69,8 @@ export default function StudentDashboard() {
     switch (page) {
       case "marks":
         return <StudentMarks user={user} />;
+      case "attendance":
+        return <StudentAttendance user={user} />;
       case "homework":
         return <StudentHomework user={user} />;
       case "events":

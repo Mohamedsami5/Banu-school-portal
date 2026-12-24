@@ -1,0 +1,849 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BANU School Portal — Daily Attendance System Styles
+   Palette: Deep Navy #1f3347 | Natural Sage Green #2d5a3f | Warm Cream #f5f3ee
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.att-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: #f5f3ee;
+  border: 1px solid #e2e6e1;
+  border-radius: 14px;
+  min-height: 100%;
+  box-sizing: border-box;
+  animation: attFadeIn 0.25s ease both;
+}
+
+@keyframes attFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.att-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.att-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1f3347;
+  letter-spacing: -0.02em;
+}
+
+.att-subtitle {
+  margin: 4px 0 0 0;
+  font-size: 13.5px;
+  color: #52665a;
+}
+
+/* ── Summary Cards ── */
+.att-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.att-summary-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.att-stat-card {
+  padding: 15px 16px;
+  border-radius: 12px;
+  background: #fcfbf8;
+  border: 1px solid #dfe4de;
+  box-shadow: 0 3px 12px rgba(31, 51, 71, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.att-stat-card--navy {
+  background: linear-gradient(135deg, #1f3347 0%, #2c4a63 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.att-stat-card--green {
+  background: linear-gradient(135deg, #2d5a3f 0%, #3d7552 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.att-stat-card--red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.att-stat-card--amber {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.att-stat-card--sage {
+  background: #e8f1eb;
+  border-color: #cfe0d5;
+  color: #1f3347;
+}
+
+.att-stat-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.att-stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.att-stat-note {
+  font-size: 11.5px;
+  opacity: 0.82;
+}
+
+/* ── Panel / Card ── */
+.att-panel {
+  background: #fcfbf8;
+  border: 1px solid #e2e6e1;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(31, 51, 71, 0.05);
+}
+
+.att-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6eae5;
+}
+
+.att-panel-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+/* ── Tabs ── */
+.att-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.att-tab {
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid #d4dcd6;
+  background: #fcfbf8;
+  color: #1f3347;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.att-tab:hover {
+  background: #e8f1eb;
+  border-color: #9cb8a5;
+}
+
+.att-tab.is-active {
+  background: #1f3347;
+  border-color: #1f3347;
+  color: #ffffff;
+}
+
+/* ── Filter / Control Bars ── */
+.att-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.att-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 145px;
+  flex: 0 1 180px;
+}
+
+.att-field--grow {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.att-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3a4c43;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.att-input,
+.att-select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfd8d1;
+  background: #ffffff;
+  color: #1f3347;
+  font-size: 13.5px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.att-input:focus,
+.att-select:focus {
+  border-color: #2d5a3f;
+  box-shadow: 0 0 0 3px rgba(45, 90, 63, 0.13);
+}
+
+/* ── Action Buttons ── */
+.att-actions-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.att-btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+
+.att-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.att-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.att-btn--primary {
+  background: #1f3347;
+  color: #ffffff;
+}
+
+.att-btn--primary:hover:not(:disabled) {
+  background: #2d5a3f;
+}
+
+.att-btn--sage {
+  background: #2d5a3f;
+  color: #ffffff;
+}
+
+.att-btn--sage:hover:not(:disabled) {
+  background: #224731;
+}
+
+.att-btn--secondary {
+  background: #e8f1eb;
+  color: #1f3347;
+  border-color: #c5d9cb;
+}
+
+.att-btn--secondary:hover:not(:disabled) {
+  background: #d7e7dc;
+}
+
+.att-btn--ghost {
+  background: #ffffff;
+  color: #364740;
+  border-color: #cfd8d1;
+}
+
+.att-btn--ghost:hover:not(:disabled) {
+  background: #eef2ef;
+}
+
+.att-btn--danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.att-btn--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.att-btn--sm {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  border-radius: 6px;
+}
+
+/* ── Alerts & Banners ── */
+.att-alert {
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.att-alert--success {
+  background: #e8f5ec;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.att-alert--error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.att-alert--warning {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.att-alert--info {
+  background: #eef3f7;
+  color: #1f3347;
+  border: 1px solid #cbd7e2;
+}
+
+/* ── Status Badges ── */
+.att-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.att-badge--present {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.att-badge--absent {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.att-badge--late {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.att-badge--unmarked {
+  background: #eef2ef;
+  color: #52665a;
+  border: 1px solid #d4dcd6;
+}
+
+/* ── Present / Absent / Late Segmented Toggles (Teacher Marking) ── */
+.att-status-group {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.att-status-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #cfd8d1;
+  background: #ffffff;
+  color: #4b5d54;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.att-status-pill:hover:not(:disabled) {
+  border-color: #8fa597;
+  background: #f5f7f5;
+}
+
+.att-status-pill.is-present {
+  background: #2d5a3f;
+  border-color: #2d5a3f;
+  color: #ffffff;
+}
+
+.att-status-pill.is-absent {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.att-status-pill.is-late {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.att-status-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Tables ── */
+.att-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #dfe4de;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.att-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.att-table thead th {
+  padding: 12px 14px;
+  text-align: left;
+  background: #1f3347;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #2d5a3f;
+  white-space: nowrap;
+}
+
+.att-table tbody tr:nth-child(even) {
+  background: #f8f9f7;
+}
+
+.att-table tbody tr:hover {
+  background: #edf3ef;
+}
+
+.att-table tbody td {
+  padding: 11px 14px;
+  color: #24382d;
+  border-bottom: 1px solid #ecefe9;
+  vertical-align: middle;
+}
+
+.att-remark-input {
+  width: 100%;
+  min-width: 140px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid #d4dcd6;
+  font-size: 12.5px;
+  color: #1f3347;
+  background: #fcfbf8;
+  box-sizing: border-box;
+}
+
+.att-remark-input:focus {
+  outline: none;
+  border-color: #2d5a3f;
+  background: #ffffff;
+}
+
+/* ── Percentage Progress Bar ── */
+.att-pct-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 105px;
+}
+
+.att-pct-bar {
+  width: 58px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e4e9e4;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.att-pct-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ── Pagination ── */
+.att-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e6eae5;
+  font-size: 13px;
+  color: #52665a;
+}
+
+.att-pagination-btns {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ── Monthly Attendance Calendar ── */
+.att-cal-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.att-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.att-cal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.att-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.att-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.att-cal-dow {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #52665a;
+  padding: 6px 0;
+}
+
+.att-cal-cell {
+  min-height: 54px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid #e4e8e3;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: transform 0.12s ease;
+}
+
+.att-cal-cell--empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.att-cal-cell--future {
+  background: #f4f5f3;
+  color: #9aa69f;
+  border-style: dashed;
+}
+
+.att-cal-cell--today {
+  box-shadow: 0 0 0 2px #1f3347 inset;
+}
+
+.att-cal-cell--present {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.att-cal-cell--absent {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.att-cal-cell--late {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.att-cal-day {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.att-cal-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.att-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #4b5d54;
+  padding-top: 4px;
+}
+
+.att-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.att-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ── Child Switcher Pills (Parent) ── */
+.att-child-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.att-child-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cfd8d1;
+  background: #fcfbf8;
+  color: #1f3347;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.att-child-pill.is-active {
+  background: #2d5a3f;
+  border-color: #2d5a3f;
+  color: #ffffff;
+}
+
+/* ── Empty / Loading States ── */
+.att-state {
+  padding: 36px 20px;
+  text-align: center;
+  background: #f8f9f7;
+  border: 1px dashed #cbd5ce;
+  border-radius: 10px;
+  color: #52665a;
+}
+
+.att-state-title {
+  margin: 0 0 6px 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.att-state-text {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* ── Modal Overlay ── */
+.att-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.att-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fcfbf8;
+  border-radius: 14px;
+  border: 1px solid #dfe4de;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.att-modal--sm {
+  max-width: 440px;
+}
+
+.att-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e6eae5;
+}
+
+.att-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.att-modal-close {
+  border: none;
+  background: #eef2ef;
+  color: #1f3347;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.att-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #e6eae5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .att-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .att-page {
+    padding: 14px;
+  }
+
+  .att-panel {
+    padding: 14px 12px;
+  }
+
+  .att-summary-grid,
+  .att-summary-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .att-field {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .att-cal-cell {
+    min-height: 46px;
+    padding: 5px;
+  }
+
+  .att-cal-tag {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .att-title {
+    font-size: 20px;
+  }
+
+  .att-stat-value {
+    font-size: 22px;
+  }
+
+  .att-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .att-field,
+  .att-field--grow {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .att-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .att-actions-bar .att-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .att-cal-grid {
+    gap: 4px;
+  }
+
+  .att-cal-cell {
+    min-height: 40px;
+    padding: 4px;
+  }
+
+  .att-cal-tag {
+    display: none;
+  }
+}

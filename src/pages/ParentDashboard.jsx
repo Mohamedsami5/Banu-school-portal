@@ -5,6 +5,7 @@ import ParentSidebar from "../components/ParentSidebar";
 import ParentDashboardOverview from "./ParentDashboardOverview";
 import ParentStudentProfile from "./ParentStudentProfile";
 import ParentMarks from "./ParentMarks";
+import ParentAttendance from "./attendance/ParentAttendance";
 import ParentHomework from "./ParentHomework";
 import ParentAnnouncements from "./ParentAnnouncements";
 import ParentLeaveStatus from "./ParentLeaveStatus";
@@ -82,6 +83,8 @@ export default function ParentDashboard() {
         return <ParentStudentProfile child={selected} parent={user} />;
       case "marks":
         return <ParentMarks child={selected} allChildren={children} />;
+      case "attendance":
+        return <ParentAttendance child={selected} allChildren={children} parentUser={user} />;
       case "homework":
         return <ParentHomework child={selected} allChildren={children} />;
       case "announcements":

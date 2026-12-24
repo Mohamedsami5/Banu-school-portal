@@ -11,6 +11,7 @@ import TeacherProfile from "./pages/TeacherProfile";
 import TeacherFeedback from "./pages/TeacherFeedback";
 import AssignClasses from "./pages/AssignClasses";
 import EnterMarks from "./pages/EnterMarks";
+import TeacherAttendance from "./pages/attendance/TeacherAttendance";
 import Homework from "./pages/Homework";
 import TeacherHomeworkSubmissions from "./pages/TeacherHomeworkSubmissions";
 import TeacherChangePassword from "./pages/TeacherChangePassword";
@@ -42,6 +43,7 @@ function App() {
           <Route path="feedback" element={<TeacherFeedback />} />
           <Route path="assign-classes" element={<AssignClasses />} />
           <Route path="marks" element={<EnterMarks />} />
+          <Route path="attendance" element={<TeacherAttendance />} />
           <Route path="homework" element={<Homework />} />
           <Route path="homework-submissions" element={<TeacherHomeworkSubmissions />} />
           <Route path="leave-requests" element={<LeaveRequests />} />

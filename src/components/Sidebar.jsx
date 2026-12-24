@@ -62,6 +62,13 @@ const navIcons = {
       <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
     </svg>
   ),
+  attendance: (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+      <path d="m9 16 2 2 4-4" />
+    </svg>
+  ),
   classes: (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -116,6 +123,7 @@ const defaultItems = [
   { id: "events", label: "Events & Achievements", color: "#121c33" },
   { id: "leave-requests", label: "Leave Requests", color: "#121c33" },
   { id: "marks", label: "Marks Approval", color: "#121c33" },
+  { id: "attendance", label: "Attendance Management", color: "#121c33" },
   { id: "change-password", label: "Change Password", color: "#121c33" },
   { id: "logout", label: "Logout", color: "#b91c1c" },
 ];

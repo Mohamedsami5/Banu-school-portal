@@ -18,6 +18,7 @@ import announcementRoutes from "./routes/announcementRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import feedbackRoutes from "./routes/feedbackRoutes.js";
 import eventsRoutes from "./routes/eventsRoutes.js";
+import attendanceRoutes from "./routes/attendanceRoutes.js";
 import homeworkUpload from "./config/multerHomework.js";
 import {
   changePassword as authChangePassword,
@@ -62,6 +63,7 @@ app.use("/api/announcements", announcementRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/events", eventsRoutes);
+app.use("/api/attendance", attendanceRoutes);
 
 // Serve uploaded event/achievement images
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));

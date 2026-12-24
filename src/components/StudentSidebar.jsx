@@ -14,6 +14,13 @@ const defaultStudentIcons = {
       <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
     </svg>
   ),
+  attendance: (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+      <path d="m9 16 2 2 4-4" />
+    </svg>
+  ),
   homework: (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 5h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
@@ -57,6 +64,7 @@ const defaultStudentIcons = {
 const studentMenuItems = [
   { id: "overview", label: "Dashboard", color: "#121c33" },
   { id: "marks", label: "Marks", color: "#121c33" },
+  { id: "attendance", label: "My Attendance", color: "#121c33" },
   { id: "homework", label: "Homework", color: "#121c33" },
   { id: "events", label: "Events & Achievements", color: "#121c33" },
   { id: "announcements", label: "Announcements", color: "#121c33" },

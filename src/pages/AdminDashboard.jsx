@@ -9,6 +9,7 @@ import ManageParents from "./ManageParents";
 import Announcements from "./Announcements";
 import EventsAchievements from "./EventsAchievements";
 import AdminMarksApproval from "./AdminMarksApproval"; 
+import AdminAttendance from "./attendance/AdminAttendance";
 import LeaveRequests from "./LeaveRequests";
 import ChangePasswordCard from "../components/ChangePasswordCard";
 import useIsMobile from "../hooks/useIsMobile";
@@ -76,6 +77,8 @@ export default function AdminDashboard() {
         return <LeaveRequests />;
       case "marks":                        
         return <AdminMarksApproval />;
+      case "attendance":
+        return <AdminAttendance admin={admin} />;
       case "change-password":
         return (
           <ChangePasswordCard

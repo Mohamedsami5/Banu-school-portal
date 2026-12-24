@@ -68,6 +68,7 @@ export default function TeacherLayout() {
     { id: "feedback", label: "Feedback & Remarks", color: "#6b7280" },
     { id: "classes", label: "Assign Classes", color: "#4facfe" },
     { id: "marks", label: "Student Marks", color: "#43e97b" },
+    { id: "attendance", label: "Attendance", color: "#2d5a3f" },
     { id: "homework", label: "Homework", color: "#fa709a" },
     { id: "homework-submissions", label: "Homework Submissions", color: "#f59e0b" },
     { id: "leave-requests", label: "Leave Requests", color: "#0ea5e9" },
@@ -82,6 +83,7 @@ export default function TeacherLayout() {
     if (p.includes("/teacher/feedback")) return "feedback";
     if (p.includes("/teacher/assign-classes")) return "classes";
     if (p.includes("/teacher/marks") || p.includes("/teacher/enter-marks")) return "marks";
+    if (p.includes("/teacher/attendance")) return "attendance";
     if (p.includes("/teacher/homework-submissions")) return "homework-submissions";
     if (p.includes("/teacher/homework")) return "homework";
     if (p.includes("/teacher/leave-requests")) return "leave-requests";
@@ -96,6 +98,7 @@ export default function TeacherLayout() {
     if (id === "feedback") return navigate("/teacher/feedback");
     if (id === "classes") return navigate("/teacher/assign-classes");
     if (id === "marks") return navigate("/teacher/marks");
+    if (id === "attendance") return navigate("/teacher/attendance");
     if (id === "homework") return navigate("/teacher/homework");
     if (id === "homework-submissions") return navigate("/teacher/homework-submissions");
     if (id === "leave-requests") return navigate("/teacher/leave-requests");
